@@ -1,7 +1,7 @@
 {
   "name": "@xyvenra/code-mcp",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
+  "mcpName": "io.github.LAHutchins91/xyvenra-code",
   "description": "MCP server for Xyvenra Code (stdio and streamable HTTP), authenticated with your own Xyvenra platform API key.",
   "license": "MIT",
   "author": "Ouroboros Apps LLC",
@@ -28,5 +28,27 @@
     "esbuild": "0.28.2",
     "tsx": "^4.20.0",
     "typescript": "~5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LAHutchins91/xyvenra-plugins.git",
+    "directory": "plugins/xyvenra-code"
+  },
+  "bugs": {
+    "url": "https://github.com/LAHutchins91/xyvenra-plugins/issues"
+  },
+  "keywords": [
+    "mcp",
+    "xyvenra",
+    "xyvenra-code",
+    "ouroboros"
+  ],
+  "files": [
+    "dist/server.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -11,7 +11,7 @@ const SITE = '11111111-2222-4333-8444-555555555555';
 test('exposes exactly the Cloud tools with annotations', async () => {
   const t = await connect(cloudPlugin, () => ({ body: {} }));
   const { tools } = await t.mcp.listTools();
-  assert.deepEqual(tools.map(x => x.name).sort(), ['cloud_create_site', 'cloud_deploy', 'cloud_env_delete', 'cloud_env_list', 'cloud_env_set', 'cloud_env_update', 'cloud_get_site', 'cloud_list_sites', 'cloud_status']);
+  assert.deepEqual(tools.map(x => x.name).sort(), ['cloud_create_site', 'cloud_deploy', 'cloud_env_delete', 'cloud_env_list', 'cloud_env_set', 'cloud_env_update', 'cloud_get_site', 'cloud_list_sites', 'cloud_plan', 'cloud_status']);
   for (const tool of tools) assert.equal(typeof tool.annotations?.readOnlyHint, 'boolean', tool.name);
   assert.equal(tools.find(x => x.name === 'cloud_deploy')!.annotations!.destructiveHint, true);
   await t.close();

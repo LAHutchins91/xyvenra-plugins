@@ -14,6 +14,7 @@ test('committed dependency-free bundle completes the product lifecycle against l
   const parse=(r:any)=>JSON.parse(r.content[0].text);
   try{
     assert.ok((await client.listTools()).tools.length>=6);
+    const plan=parse(await call('plan'));assert.equal(plan.product,PRODUCT);assert.equal(plan.usage.requests.used,null);
     let scope:Record<string,unknown>={};
     if(PRODUCT!=='code'){
       const created=parse(await call('create_project',{name:'Test'}));scope={projectId:created.project.id};
@@ -34,6 +35,6 @@ test('committed dependency-free bundle completes the product lifecycle against l
     assert.equal(fake.state.variables.length,0);
     assert.equal(parse(await call('guidance_read',scope)).pending,true);
     assert.ok(fake.state.requests.every(r=>r.auth));
-    assert.ok(fake.state.requests.every(r=>r.path==='/api/mcp'||r.path==='/api/platform/v1/projects'));
+    assert.ok(fake.state.requests.every(r=>r.path==='/api/mcp'||r.path==='/api/platform/v1/projects'||r.path==='/api/platform/v1/plan'));
   }finally{await client.close();await fake.close();}
 });

@@ -1,6 +1,6 @@
 {
   "name": "xyvenra-code",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read Code workspace availability and manage stored settings. Uses your own Xyvenra platform API key.",
   "author": {
     "name": "Ouroboros Apps LLC",

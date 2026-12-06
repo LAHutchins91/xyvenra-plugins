@@ -17,7 +17,7 @@ test('exposes exactly the Data tools with annotations', async () => {
     'data_create_project', 'data_create_records', 'data_create_table', 'data_delete_record', 'data_delete_table',
     'data_env_delete', 'data_env_list', 'data_env_set', 'data_env_update', 'data_export',
     'data_files_delete', 'data_files_download', 'data_files_list', 'data_files_upload',
-    'data_get_record', 'data_list_changes', 'data_list_projects', 'data_list_tables', 'data_query_records', 'data_update_record'
+    'data_get_record', 'data_list_changes', 'data_list_projects', 'data_list_tables', 'data_plan', 'data_query_records', 'data_update_record'
   ]);
   for (const tool of tools) assert.equal(typeof tool.annotations?.destructiveHint, 'boolean', tool.name);
   for (const name of ['data_delete_table', 'data_delete_record', 'data_files_delete', 'data_env_delete']) assert.equal(tools.find(x => x.name === name)!.annotations!.destructiveHint, true);

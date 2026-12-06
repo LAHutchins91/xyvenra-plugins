@@ -1,7 +1,7 @@
 {
   "name": "xyvenra-data",
   "displayName": "Xyvenra Data by Ouroboros",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Work with Xyvenra Data from your agent: projects, typed tables, safe structured record queries, private files, exports and env vars, using your own Xyvenra platform API key.",
   "author": {
     "name": "Ouroboros Apps LLC",

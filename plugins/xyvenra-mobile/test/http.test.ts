@@ -8,10 +8,17 @@ import { createHttpHandler, parseCli } from '../src/runtime.js';
 import { plugin } from './plugin-under-test.js';
 import { BASE, FAKE_KEY, mockFetch } from './helpers.js';
 
+// Ports other services on the shared box use; never bind them.
+const AVOID = new Set([55434, 3941, 11434, 55440, 55441, 55442, 55443, 55444, 55445, 55446, 55447, 55448, 55449, 55461, 55462, 39871]);
+
 async function listen(handler: Parameters<typeof createServer>[1]): Promise<{ server: Server; url: string }> {
-  const server = createServer(handler);
-  await new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(55446, '127.0.0.1', () => resolve()); });
-  return { server, url: 'http://127.0.0.1:55446' };
+  for (;;) {
+    const server = createServer(handler);
+    await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
+    const { port } = server.address() as AddressInfo;
+    if (!AVOID.has(port)) return { server, url: `http://127.0.0.1:${port}` };
+    await new Promise(r => server.close(() => r(null)));
+  }
 }
 
 test('parseCli defaults to stdio on 127.0.0.1', () => {

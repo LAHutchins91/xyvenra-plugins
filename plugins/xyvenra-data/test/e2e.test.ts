@@ -17,6 +17,13 @@ test('bundled Data server: project, table, batch insert, filtered query, env del
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [server], env: { PATH: process.env.PATH || '', XYVENRA_API_KEY: FAKE_KEY, XYVENRA_API_URL: fake.url }, stderr: 'pipe' }));
   try {
     const projectId = parse(await client.callTool({ name: 'data_create_project', arguments: { name: 'Inventory' } })).project.id;
+    assert.equal(client.getServerVersion()?.version, '0.1.1');
+    const plan = parse(await client.callTool({ name: 'data_plan', arguments: {} }));
+    assert.equal(plan.product, 'data');
+    assert.equal(plan.usage.projects[0].projectId, projectId);
+    assert.equal(plan.usage.projects[0].databaseBytes.used, null);
+    assert.equal(plan.usage.projects[0].databaseBytes.display, 'not available');
+
     await client.callTool({ name: 'data_create_table', arguments: { projectId, name: 'items', columns: [{ name: 'title', type: 'text', required: true }, { name: 'qty', type: 'number' }] } });
     const tables = parse(await client.callTool({ name: 'data_list_tables', arguments: { projectId } }));
     assert.equal(tables.tables[0].name, 'items');

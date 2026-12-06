@@ -18,6 +18,12 @@ test('bundled Cloud server: create site, deploy, status, env lifecycle, Free cap
   try {
     const created = parse(await client.callTool({ name: 'cloud_create_site', arguments: { name: 'Demo', slug: 'demo' } }));
     const siteId = created.site.id;
+    assert.equal(client.getServerVersion()?.version, '0.1.1');
+    const plan = parse(await client.callTool({ name: 'cloud_plan', arguments: {} }));
+    assert.equal(plan.product, 'cloud');
+    assert.equal(plan.usage.deploys_daily.used, null);
+    assert.equal(plan.usage.deploys_daily.display, 'not available');
+
     const capped = await client.callTool({ name: 'cloud_create_site', arguments: { name: 'Two', slug: 'two' } });
     assert.equal(capped.isError, true);
     const deployed = parse(await client.callTool({ name: 'cloud_deploy', arguments: { siteId, html: '<!doctype html><title>x</title><p>hello</p>' } }));

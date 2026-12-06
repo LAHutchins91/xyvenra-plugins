@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LAHutchins91/xyvenra-studio",
+  "title": "Xyvenra Studio by Ouroboros",
+  "description": "Create, read, save and export Xyvenra Studio projects from your agent.",
+  "repository": {
+    "url": "https://github.com/LAHutchins91/xyvenra-plugins",
+    "source": "github",
+    "subfolder": "plugins/xyvenra-studio"
+  },
+  "version": "0.1.1",
+  "websiteUrl": "https://xyvenra.com",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-studio-0.1.1.mcpb",
+      "fileSha256": "7163e9ab491e7f60a9765aecadf76d9052e1570a0719baa3e41cef5a897acdf7",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "XYVENRA_API_KEY",
+          "description": "Your Xyvenra platform API key (xyv_plat_...), from https://xyvenra.com/app/keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

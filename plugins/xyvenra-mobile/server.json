@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LAHutchins91/xyvenra-mobile",
+  "title": "Xyvenra Mobile by Ouroboros",
+  "description": "Create, read and export Xyvenra Mobile Expo starter drafts from your agent.",
+  "repository": {
+    "url": "https://github.com/LAHutchins91/xyvenra-plugins",
+    "source": "github",
+    "subfolder": "plugins/xyvenra-mobile"
+  },
+  "version": "0.1.1",
+  "websiteUrl": "https://xyvenra.com",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-mobile-0.1.1.mcpb",
+      "fileSha256": "9defd24d3bddde7f88b3ea835706d604400fbe21ca997348a3407214b12cdad0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "XYVENRA_API_KEY",
+          "description": "Your Xyvenra platform API key (xyv_plat_...), from https://xyvenra.com/app/keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,50 @@ Export `XYVENRA_API_KEY` in the shell that starts Claude Code.
 
 **Cursor**: add this repository as a plugin marketplace (or copy a plugin folder to `~/.cursor/plugins/local/`), then set `XYVENRA_API_KEY` under Plugins, Configure.
 
+### Without npm: GitHub Releases (v0.1.1)
+
+Every plugin is attached to the [v0.1.1 release](https://github.com/LAHutchins91/xyvenra-plugins/releases/tag/v0.1.1) as an npm-style tarball and as an MCPB bundle. Full SHA-256 values are in `SHA256SUMS.txt` on the release. Node.js 20 or newer is required.
+
+| Plugin | Tarball | MCPB bundle | SHA-256 (tgz / mcpb) |
+|---|---|---|---|
+| Xyvenra Cloud | [`xyvenra-cloud-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz) | [`xyvenra-cloud-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-0.1.1.mcpb) | `93b4930c5253ba0f…` / `5b4025ef8f19054c…` |
+| Xyvenra Data | [`xyvenra-data-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-mcp-0.1.1.tgz) | [`xyvenra-data-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-0.1.1.mcpb) | `5f60a83ce1e21b4d…` / `54579e9bf157c25a…` |
+| Xyvenra Code | [`xyvenra-code-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-code-mcp-0.1.1.tgz) | [`xyvenra-code-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-code-0.1.1.mcpb) | `b697ed6e6d4b04e9…` / `941ba8e07411330f…` |
+| Xyvenra Mobile | [`xyvenra-mobile-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-mobile-mcp-0.1.1.tgz) | [`xyvenra-mobile-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-mobile-0.1.1.mcpb) | `6df0d0848e90c64d…` / `9defd24d3bddde7f…` |
+| Xyvenra Studio | [`xyvenra-studio-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-studio-mcp-0.1.1.tgz) | [`xyvenra-studio-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-studio-0.1.1.mcpb) | `7b0a9075df754a76…` / `7163e9ab491e7f60…` |
+
+**Claude Desktop**: open the `.mcpb` file and enter your Xyvenra key when asked, or add it by hand to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "xyvenra-cloud": {
+      "command": "npx",
+      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz"],
+      "env": { "XYVENRA_API_KEY": "xyv_plat_..." }
+    }
+  }
+}
+```
+
+**Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "xyvenra-cloud": {
+      "command": "npx",
+      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz"],
+      "env": { "XYVENRA_API_KEY": "${env:XYVENRA_API_KEY}" }
+    }
+  }
+}
+```
+
+**Any MCP client**: `XYVENRA_API_KEY=xyv_plat_... npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-<cloud|data|code|mobile|studio>-mcp-0.1.1.tgz`
+
+The five servers are also listed in the official MCP Registry as `io.github.LAHutchins91/xyvenra-<name>`.
+
 Create your key at https://xyvenra.com/app/keys (Node.js 20 or newer required). The key stays in your host's settings. It is never stored in a plugin.
 
 ## Pricing

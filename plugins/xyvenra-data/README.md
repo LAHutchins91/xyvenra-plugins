@@ -2,7 +2,7 @@
 
 ![Xyvenra Data](assets/logo.png)
 
-Work with **Xyvenra Data** projects, tables, records and files from Cursor, Claude Code or any MCP client. It works like the Supabase plugin, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.0.
+Work with **Xyvenra Data** projects, tables, records and files from Cursor, Claude Code or any MCP client. It works like the Supabase plugin, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1.
 
 The package contains:
 
@@ -14,6 +14,7 @@ The package contains:
 
 | Tool | Kind | What it does | Xyvenra route |
 |---|---|---|---|
+| `data_plan` | read | Read the account plan and quota; unreadable meters are null with display "not available". Per-project meters remain under usage.projects[]. | `GET /api/platform/v1/plan?product=data` |
 | `data_list_projects` | read | Lists your Data projects. | `GET /api/platform/v1/projects?product=data` |
 | `data_create_project` | write | Creates a project. Free plan refusals are flagged and never retried. | `POST /api/platform/v1/projects` |
 | `data_list_tables` | read | Lists tables with their column specs. | `POST /api/platform/v1/database` (`list_tables`) |
@@ -103,7 +104,7 @@ These Xyvenra features exist, but their routes don't accept a platform API key. 
 
 - Auth settings and app users: `/api/data/v1/{project}/auth/settings` and `/auth/users` need a project-scoped `xyv_data_` key, not a platform key.
 - Project API keys (list, create, rotate, revoke): `/api/data/keys` and `/api/data/v1/{project}/keys/*` need browser sign-in.
-- Usage snapshot and capabilities: `/api/data/v1/{project}/usage` and `/capabilities` need a project key or browser sign-in.
+- Project-key usage snapshot and capabilities (the account-scoped plan is available through `data_plan`): `/api/data/v1/{project}/usage` and `/capabilities` need a project key or browser sign-in.
 - Storage buckets, signed URLs, grants, functions, cron, realtime, vector search, import, restore, and project or table rename: project key or browser sign-in only.
 - Raw SQL: not offered by Xyvenra. Queries go through the structured `database` API.
 
@@ -114,6 +115,16 @@ These Xyvenra features exist, but their routes don't accept a platform API key. 
 ## License
 
 MIT © 2026 Ouroboros Apps LLC
+
+## Install without npm (GitHub Release)
+
+Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
+
+```
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-mcp-0.1.1.tgz
+```
+
+Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
 
 ## Free vs paid
 

@@ -12,7 +12,7 @@ const draft = { version:1,appName:'Test',slug:'test',bundleId:'com.example.test'
 test('discovery is product-specific and does not advertise unavailable execution or publishing',async()=>{
   const t=await connect(plugin,()=>({body:{}}));
   try{
-    const {tools}=await t.mcp.listTools();assert.equal(tools.length,PRODUCT==='code'?6:10);
+    const {tools}=await t.mcp.listTools();assert.equal(tools.length,PRODUCT==='code'?7:11);
     assert.ok(tools.every(tool=>tool.name.startsWith(prefix)));
     assert.ok(!tools.some(tool=>/deploy|generate|terminal|eas/.test(tool.name)));
     assert.equal(tools.find(tool=>tool.name.endsWith('env_delete'))!.annotations!.destructiveHint,true);
@@ -58,7 +58,7 @@ test('secret values stay hidden and reveal arguments are rejected before any req
 });
 
 test('every discovered tool annotation matches whether its action changes state',async()=>{
-  const reads=new Set(['workspace_info','list_projects','get_project','export_project','env_list','guidance_read']);
+  const reads=new Set(['plan','workspace_info','list_projects','get_project','export_project','env_list','guidance_read']);
   const t=await connect(plugin,()=>({body:{}}));
   try{
     const {tools}=await t.mcp.listTools();
@@ -108,4 +108,21 @@ test('save/create/export map only to supported hosted contracts with replacement
     assert.deepEqual(t.calls[2].body.params.arguments,{...args,action:'save',product:PRODUCT});
     assert.equal((await t.call(prefix+'export_project',{projectId:id})).isError,false);assert.equal(t.calls[3].body.params.name,'export');
   }finally{await t.close();}
+});
+
+
+test('plan uses a fixed-product GET, preserves null meters and refuses overrides without retrying errors',async()=>{
+  const payload={product:PRODUCT,plan:'free',planKey:null,metered:true,usage:{sample:{used:null,limit:20,remaining:null,unavailable:'meter_not_readable'}}};
+  const t=await connect(plugin,()=>({body:payload}));
+  try{
+    const response=await t.call(prefix+'plan');assert.equal(response.isError,false);assert.deepEqual(response.data,payload);
+    assert.equal(t.calls[0].method,'GET');assert.equal(new URL(t.calls[0].url).pathname,'/api/platform/v1/plan');
+    assert.equal(new URL(t.calls[0].url).searchParams.get('product'),PRODUCT);
+    for(const input of [{product:'cloud'},{ownerId:id},{plan:'paid'},{projectId:id}])assert.equal((await t.call(prefix+'plan',input)).isError,true);
+    assert.equal(t.calls.length,1);
+  }finally{await t.close();}
+  for(const status of [401,403,503]){
+    const t=await connect(plugin,()=>({status,body:{error:'Unavailable',code:'FREE_PLAN_NOT_READY'}}));
+    try{assert.equal((await t.call(prefix+'plan')).isError,true);assert.equal(t.calls.length,1);}finally{await t.close();}
+  }
 });

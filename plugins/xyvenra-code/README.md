@@ -2,7 +2,7 @@
 
 Read Code workspace availability and manage owner-scoped stored environment variables and guidance state.
 
-Version 0.1.0 · Ouroboros Apps LLC · https://xyvenra.com
+Version 0.1.1 · Ouroboros Apps LLC · https://xyvenra.com
 
 ## Install and connect
 
@@ -20,6 +20,8 @@ node dist/server.mjs
 
 ## Tools
 
+- `code_plan` (read-only account entitlement and measured usage)
+
 - `code_workspace_info`
 - `code_env_list`
 - `code_env_set`
@@ -35,13 +37,15 @@ Environment `set` creates or replaces a stored value; `update` requires it to ex
 
 The service applies account and rate limits. Free-plan refusals are returned as errors with no-retry guidance. A network failure is not proof a write failed: read back before retrying. No automatic write retries occur.
 
+`code_plan` calls `GET /api/platform/v1/plan?product=code` with no caller overrides. It requires the reviewed account-plan endpoint to be installed. Unknown usage remains null; paid null Free limits do not promise unlimited service. A plan read never upgrades an account or consumes product quota. If the endpoint is not installed, report that failure rather than inferring an entitlement from status or pricing.
+
 ## Optional local Streamable HTTP
 
 ```sh
 node dist/server.mjs --http --host 127.0.0.1 --port 8931
 ```
 
-The shared runner also accepts `XYVENRA_MCP_TRANSPORT=http`, `XYVENRA_MCP_HOST` and `XYVENRA_MCP_PORT`. Its default is `127.0.0.1:8931`. It serves `POST /mcp` and read-only `GET /healthz`. This is a local single-user adapter, not a hosted or multi-user service; keep the loopback binding. A caller may supply its own platform Bearer key, otherwise the configured environment key is used. Loopback Host headers and matching local Origins are checked. Non-loopback binding requires the explicit shared-runner `--allow-remote` override; this package does not enable it and it is not suitable for public exposure. Responses are read in bounded chunks, capped at 8 MiB, and fail closed when oversized. Do not expose this port publicly. Prefer stdio when no HTTP client is needed.
+The shared runner also accepts `XYVENRA_MCP_TRANSPORT=http`, `XYVENRA_MCP_HOST` and `XYVENRA_MCP_PORT`. Its default is `127.0.0.1:8931`. It serves `POST /mcp` and read-only `GET /healthz`. This is a local single-user adapter, not a hosted or multi-user service; keep the loopback binding. A caller may supply its own platform Bearer key, otherwise the configured environment key is used. Loopback Host headers and matching local Origins are checked. `--host` accepts loopback only by default. Non-loopback binding requires the explicit shared-runner `--allow-remote` override; this package does not enable it and it is not suitable for public exposure. Responses are read in bounded chunks, capped at 8 MiB, and fail closed when oversized. Do not expose this port publicly. Prefer stdio when no HTTP client is needed.
 
 ## Develop and verify
 
@@ -51,7 +55,7 @@ npm run build
 npm test
 ```
 
-Tests use synthetic keys and disposable local HTTP fixtures on OS-assigned free ports, running sequentially. They cover product scoping, auth forwarding, secret masking, replacement validation, conflicts, Free-plan errors, the actual stdio bundle, Streamable HTTP and bundle freshness. They do not prove live ownership/database behavior, paid flows, a valid production ZIP's contents, or marketplace acceptance. The optional public discovery test is skipped unless `XYVENRA_LIVE_DISCOVERY=1`; it sends no key and must not be enabled for offline-only verification.
+Tests use synthetic keys and OS-assigned free loopback ports, skipping the shared-service reserved-port list used by Cloud/Data tests, and run sequentially. They cover product scoping, auth forwarding, secret masking, replacement validation, conflicts, Free-plan errors, the actual stdio bundle, Streamable HTTP and bundle freshness. They do not prove live ownership/database behavior, paid flows, a valid production ZIP's contents, or marketplace acceptance. The optional public discovery test is skipped unless `XYVENRA_LIVE_DISCOVERY=1`; it sends no key and must not be enabled for offline-only verification.
 
 Shared `src/client.ts` and `src/runtime.ts` are byte-identical to the other Xyvenra plugins. The bundle is rebuilt from these sources.
 
@@ -62,12 +66,23 @@ Shared `src/client.ts` and `src/runtime.ts` are byte-identical to the other Xyve
 - https://github.com/cursor/plugins
 - https://ts.sdk.modelcontextprotocol.io/server
 
+## Install without npm (GitHub Release)
+
+Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
+
+```
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-code-mcp-0.1.1.tgz
+```
+
+Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
+
 ## Install from the marketplace
 
 ```
 /plugin marketplace add LAHutchins91/xyvenra-plugins
 /plugin install xyvenra-code --marketplace LAHutchins91/xyvenra-plugins
 ```
+
 
 ## Free vs paid
 

@@ -1,7 +1,7 @@
 import type { PluginDefinition } from './runtime.js';
 import { registerDataTools } from './tools.js';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 export const dataPlugin: PluginDefinition = {
   product: 'data',

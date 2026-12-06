@@ -1,7 +1,7 @@
 {
   "name": "xyvenra-studio",
   "displayName": "Xyvenra Studio by Ouroboros",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read, save and export Studio projects without publishing or starting builds. Uses your own Xyvenra platform API key.",
   "author": {
     "name": "Ouroboros Apps LLC",

@@ -1,3 +1,4 @@
+import { formatPlan } from './plan.js';
 import { readFile, stat } from 'node:fs/promises';
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -54,6 +55,17 @@ async function loadHtml(html: string | undefined, htmlPath: string | undefined):
 }
 
 export function registerCloudTools(server: McpServer, client: XyvenraClient): void {
+  const planInput = z.object({}).strict();
+  server.registerTool('cloud_plan', {
+    title: 'Read the Xyvenra Cloud account plan',
+    description: 'Read the authenticated account plan, measured usage and available Free quota. Unreadable meters remain null and display as not available, never zero. Paid null Free limits do not mean unlimited service. No claim, reservation, upgrade or purchase.',
+    inputSchema: planInput,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  }, async input => {
+    if (!planInput.safeParse(input).success) return textResult({ error: 'Invalid tool arguments.' }, true);
+    return toToolResult(await client.platform('GET', 'plan', { query: { product: 'cloud' } }), formatPlan);
+  });
+
   server.registerTool('cloud_status', {
     title: 'Cloud account status',
     description: 'Read-only snapshot of Xyvenra Cloud for this account: every site with published state and updated_at (use it to confirm a deploy landed), the Cloud capability summary, env var notes, and Free tier info.',

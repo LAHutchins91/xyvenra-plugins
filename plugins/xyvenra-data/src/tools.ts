@@ -1,3 +1,4 @@
+import { formatPlan } from './plan.js';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -32,6 +33,17 @@ export function maskSecrets(data: unknown): unknown {
 }
 
 export function registerDataTools(server: McpServer, client: XyvenraClient): void {
+  const planInput = z.object({}).strict();
+  server.registerTool('data_plan', {
+    title: 'Read the Xyvenra Data account plan',
+    description: 'Read the authenticated account plan, measured usage and available Free quota. Unreadable meters remain null and display as not available, never zero. Project meters stay under usage.projects[]. Paid null Free limits do not mean unlimited service. No claim, reservation, upgrade or purchase.',
+    inputSchema: planInput,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  }, async input => {
+    if (!planInput.safeParse(input).success) return textResult({ error: 'Invalid tool arguments.' }, true);
+    return toToolResult(await client.platform('GET', 'plan', { query: { product: 'data' } }), formatPlan);
+  });
+
   const db = (body: Record<string, unknown>) => client.platform('POST', 'database', { body });
 
   server.registerTool('data_list_projects', {

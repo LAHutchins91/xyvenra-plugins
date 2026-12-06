@@ -2,7 +2,7 @@
 
 ![Xyvenra Cloud](assets/logo.png)
 
-Deploy and manage **Xyvenra Cloud** static sites from Cursor, Claude Code or any MCP client. It works like the Vercel and Netlify plugins, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.0.
+Deploy and manage **Xyvenra Cloud** static sites from Cursor, Claude Code or any MCP client. It works like the Vercel and Netlify plugins, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1.
 
 The package contains:
 
@@ -14,6 +14,7 @@ The package contains:
 
 | Tool | Kind | What it does | Xyvenra route |
 |---|---|---|---|
+| `cloud_plan` | read | Read the account plan and quota; unreadable meters are null with display "not available". | `GET /api/platform/v1/plan?product=cloud` |
 | `cloud_status` | read | Cloud snapshot: every site with `published` and `updated_at` (use it to confirm a deploy), the capability summary, and Free tier info. | `GET /api/platform/v1/status` |
 | `cloud_list_sites` | read | Lists your sites with ids, slugs and public URLs. | `GET /api/platform/v1/projects?product=cloud` |
 | `cloud_get_site` | read | Reads one site, including its published HTML (`includeHtml: false` to skip it). | `POST /api/mcp` → `project` (`get`) |
@@ -103,6 +104,16 @@ These Xyvenra features exist, but their routes don't accept a platform API key. 
 ## License
 
 MIT © 2026 Ouroboros Apps LLC
+
+## Install without npm (GitHub Release)
+
+Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
+
+```
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz
+```
+
+Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
 
 ## Free vs paid
 

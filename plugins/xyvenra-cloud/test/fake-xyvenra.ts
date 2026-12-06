@@ -17,6 +17,10 @@ export interface FakeState {
 
 function tool(state: FakeState, name: string, input: any): any {
   const now = new Date().toISOString();
+  if (name === 'plan') return { product: input.product, plan: 'free', planKey: null, metered: true,
+    usage: input.product === 'data' ? { projects: state.projects.map(project => ({ projectId: project.id, databaseBytes: { used: null, limit: 500000000, remaining: null, unavailable: 'meter_not_readable' } })) }
+      : { deploys_daily: { used: null, limit: 100, remaining: null, unavailable: 'meter_not_readable' } }, status: 200 };
+
   if (name === 'list_projects') return input.product === 'cloud' ? { product: 'cloud', projects: state.sites } : { product: 'data', projects: state.projects };
   if (name === 'create_project') {
     if (input.product === 'cloud') {
@@ -69,7 +73,7 @@ function tool(state: FakeState, name: string, input: any): any {
 export async function startFakeXyvenra(siteCap = 3): Promise<{ url: string; state: FakeState; close: () => Promise<void> }> {
   const state: FakeState = { sites: [], projects: [], tables: [], records: [], env: [], requests: [], siteCap };
   const routes: Record<string, Record<string, [string, any?]>> = {
-    status: { GET: ['status'] }, projects: { GET: ['list_projects'], POST: ['create_project'] }, deploy: { POST: ['deploy'] },
+    plan: { GET: ['plan'] }, status: { GET: ['status'] }, projects: { GET: ['list_projects'], POST: ['create_project'] }, deploy: { POST: ['deploy'] },
     env: { GET: ['env_vars', { action: 'list' }], POST: ['env_vars', { action: 'set' }], PATCH: ['env_vars', { action: 'update' }], DELETE: ['env_vars', { action: 'delete' }] },
     database: { GET: ['database'], POST: ['database'] }
   };

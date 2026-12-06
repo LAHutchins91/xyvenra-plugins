@@ -1,5 +1,7 @@
 // Disposable HTTP fixture, not the production database or an implementation substitute.
 import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+const AVOID = new Set([55434, 3941, 11434, 55440, 55441, 55442, 55443, 55444, 55445, 55446, 55447, 55448, 55449, 55461, 55462, 39871]);
 import { FAKE_KEY, hostedEnvelope } from './helpers.js';
 export async function startFakeXyvenra(product: string) {
   const state = { requests: [] as any[], projects: [] as any[], variables: [] as any[] };
@@ -8,6 +10,7 @@ export async function startFakeXyvenra(product: string) {
   const stamp=()=>`2026-12-05T12:00:${String(revision++).padStart(2,'0')}.000Z`;
   function tool(name:string,args:any):any {
     if(args.product!==product)return {status:400,error:'Wrong product.'};
+    if(name==='plan')return {status:200,product,plan:'free',planKey:null,metered:true,usage:{requests:{used:null,limit:20,remaining:null,unavailable:'meter_not_readable'}}};
     if(name==='list_projects')return {status:200,product,projects:state.projects,note:product==='code'?'Browser-local workspace.':undefined};
     if(name==='create_project'){
       if(state.projects.length)return {status:403,error:'Free cap reached.',code:'FREE_LIMIT_REACHED'};
@@ -34,6 +37,7 @@ export async function startFakeXyvenra(product: string) {
     if(name==='guidance')return {status:200,pending:true};
     return {status:400,error:'Unsupported fixture tool.'};
   }
+  for (;;) {
   const server=createServer(async(req,res)=>{
     const url=new URL(req.url||'/','http://fixture');
     const send=(status:number,data:unknown)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(data));};
@@ -41,9 +45,13 @@ export async function startFakeXyvenra(product: string) {
     if(req.headers.authorization!==`Bearer ${FAKE_KEY}`)return send(401,{error:'Unauthorized.'});
     let raw='';for await(const part of req)raw+=part;const rpc=raw?JSON.parse(raw):{};
     if(url.pathname==='/api/platform/v1/projects'&&req.method==='GET')return send(200,tool('list_projects',Object.fromEntries(url.searchParams)));
+    if(url.pathname==='/api/platform/v1/plan'&&req.method==='GET')return send(200,tool('plan',Object.fromEntries(url.searchParams)));
     if(url.pathname==='/api/mcp')return send(200,hostedEnvelope(rpc.id,tool(rpc.params.name,rpc.params.arguments)));
     send(404,{error:'Not found.'});
   });
-  await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.listen(55448,'127.0.0.1',()=>resolve());});
-  return {url:'http://127.0.0.1:55448',state,close:async()=>{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}};
+  await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',()=>resolve());});
+  const {port}=server.address() as AddressInfo;
+  if(AVOID.has(port)){await new Promise<void>(resolve=>server.close(()=>resolve()));continue;}
+  return {url:`http://127.0.0.1:${port}`,state,close:async()=>{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}};
+  }
 }

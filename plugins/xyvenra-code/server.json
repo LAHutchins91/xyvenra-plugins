@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LAHutchins91/xyvenra-code",
+  "title": "Xyvenra Code by Ouroboros",
+  "description": "Read Xyvenra Code workspace status and manage stored environment variables from your agent.",
+  "repository": {
+    "url": "https://github.com/LAHutchins91/xyvenra-plugins",
+    "source": "github",
+    "subfolder": "plugins/xyvenra-code"
+  },
+  "version": "0.1.1",
+  "websiteUrl": "https://xyvenra.com",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-code-0.1.1.mcpb",
+      "fileSha256": "941ba8e07411330f8c4c9ca0802f277cd8d4a9c08aaa1aba92ec620e7d6ffb38",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "XYVENRA_API_KEY",
+          "description": "Your Xyvenra platform API key (xyv_plat_...), from https://xyvenra.com/app/keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

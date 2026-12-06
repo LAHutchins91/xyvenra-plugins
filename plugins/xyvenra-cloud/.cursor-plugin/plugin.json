@@ -1,7 +1,7 @@
 {
   "name": "xyvenra-cloud",
   "displayName": "Xyvenra Cloud by Ouroboros",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create and deploy Xyvenra Cloud static sites, check deploy status, and manage site env vars from your agent, using your own Xyvenra platform API key.",
   "author": {
     "name": "Ouroboros Apps LLC",

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LAHutchins91/xyvenra-cloud",
+  "title": "Xyvenra Cloud by Ouroboros",
+  "description": "Deploy and manage Xyvenra Cloud static sites from your agent.",
+  "repository": {
+    "url": "https://github.com/LAHutchins91/xyvenra-plugins",
+    "source": "github",
+    "subfolder": "plugins/xyvenra-cloud"
+  },
+  "version": "0.1.1",
+  "websiteUrl": "https://xyvenra.com",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-0.1.1.mcpb",
+      "fileSha256": "5b4025ef8f19054c26bf2f61b9b3d6d321659e47c859204a7fcac22125adc2fc",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "XYVENRA_API_KEY",
+          "description": "Your Xyvenra platform API key (xyv_plat_...), from https://xyvenra.com/app/keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

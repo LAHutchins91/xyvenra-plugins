@@ -1,6 +1,6 @@
 {
   "name": "xyvenra-mobile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read, save and export Mobile projects without publishing or starting builds. Uses your own Xyvenra platform API key.",
   "author": {
     "name": "Ouroboros Apps LLC",

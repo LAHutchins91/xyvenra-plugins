@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LAHutchins91/xyvenra-data",
+  "title": "Xyvenra Data by Ouroboros",
+  "description": "Work with Xyvenra Data projects, tables, records and files from your agent.",
+  "repository": {
+    "url": "https://github.com/LAHutchins91/xyvenra-plugins",
+    "source": "github",
+    "subfolder": "plugins/xyvenra-data"
+  },
+  "version": "0.1.1",
+  "websiteUrl": "https://xyvenra.com",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-0.1.1.mcpb",
+      "fileSha256": "54579e9bf157c25ae36c21805aa7d8b145373b815d3082debd67c02821f6c663",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "XYVENRA_API_KEY",
+          "description": "Your Xyvenra platform API key (xyv_plat_...), from https://xyvenra.com/app/keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

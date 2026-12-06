@@ -4,7 +4,6 @@ import { toToolResult, textResult, type XyvenraClient } from './client.js';
 
 export const PRODUCT = 'code' as 'code' | 'mobile' | 'studio';
 export const TITLE = 'Xyvenra Code';
-export const DEFAULT_PORT = 55440;
 const projectId = z.string().uuid();
 const name = z.string().trim().min(1).max(PRODUCT === 'mobile' ? 80 : 100).regex(/^[^\u0000-\u001f]+$/);
 const envName = z.string().regex(/^[A-Za-z_][A-Za-z0-9_]{0,63}$/);
@@ -19,6 +18,8 @@ function add(suffix: string, title: string, description: string, upstream: strin
 add(PRODUCT === 'code' ? 'workspace_info' : 'list_projects', PRODUCT === 'code' ? 'Read Code workspace availability' : `List ${TITLE} projects`, PRODUCT === 'code'
   ? 'Read the real account-scoped Code workspace availability note. Code files are browser-local: this does not inspect, create or export server projects, edit local files, run commands, or call a model.'
   : `List this account’s ${TITLE} projects. Use the returned id to read an existing project.`, 'list_projects', {}, true, {});
+
+add('plan', `Read the ${TITLE} account plan`, 'Read the actual account plan, measured usage and available Free quota for this product. Unknown counters remain null. This is a read-only check: no workspace claim, quota reservation, upgrade or purchase. Paid null Free limits do not mean unlimited service.', 'plan', {}, true, {});
 
 if (PRODUCT !== 'code') {
   add('create_project', `Create a ${TITLE} project`, 'Create one saved starter on the authenticated account. Not idempotent; read the project list after an uncertain response before retrying. Does not publish, generate with AI, or build.', 'create_project', {}, false, { name });
@@ -72,8 +73,8 @@ export function registerTools(server: McpServer, client: XyvenraClient): void {
       if (!parsed.success) return textResult({ error: 'Invalid tool arguments.' }, true);
       const args = parsed.data;
       const fixed = { ...args, ...def.fixed, product: PRODUCT };
-      const result = def.upstream === 'list_projects'
-        ? await client.platform('GET', 'projects', { query: { product: PRODUCT } })
+      const result = ['list_projects', 'plan'].includes(def.upstream)
+        ? await client.platform('GET', def.upstream === 'plan' ? 'plan' : 'projects', { query: { product: PRODUCT } })
         : await client.hostedTool(def.upstream, fixed);
       return toToolResult(result, def.upstream === 'env_vars' ? maskSecrets : undefined);
     });
