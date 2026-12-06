@@ -89,7 +89,7 @@ Create your key at https://xyvenra.com/app/keys (Node.js 20 or newer required). 
 
 ## Pricing
 
-The plugins are free and MIT licensed. Xyvenra products have a Free plan each; paid plans are listed in each plugin's README under "Free vs paid" and at https://xyvenra.com/#pricing.
+The plugins are free and MIT licensed. Xyvenra products have a Free plan each; paid plans are listed in each plugin's README under "Free vs paid" and at https://xyvenra.com/#pricing. No tax is added on top of listed prices.
 
 ## License
 
