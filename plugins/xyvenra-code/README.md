@@ -84,6 +84,10 @@ Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` f
 ```
 
 
+## Hosted remote connection
+
+The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/code`. Add this URL to a compatible MCP client and follow its Xyvenra sign-in flow. The local HTTP settings above configure only the local package. The existing MCPB/stdio installation remains available.
+
 ## Free vs paid
 
 Prices come from the Xyvenra billing catalog. Your own model or Expo provider bills you directly. Installing this plugin never starts a purchase, and the plugin itself is free (MIT).
