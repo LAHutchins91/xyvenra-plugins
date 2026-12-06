@@ -1,0 +1,18 @@
+{
+  "name": "xyvenra-code",
+  "version": "0.1.0",
+  "description": "Read Code workspace availability and manage stored settings. Uses your own Xyvenra platform API key.",
+  "author": {
+    "name": "Ouroboros Apps LLC",
+    "email": "ouroborosplugins@gmail.com",
+    "url": "https://xyvenra.com"
+  },
+  "homepage": "https://xyvenra.com",
+  "license": "MIT",
+  "keywords": [
+    "xyvenra",
+    "xyvenra code",
+    "mcp",
+    "developer tools"
+  ]
+}

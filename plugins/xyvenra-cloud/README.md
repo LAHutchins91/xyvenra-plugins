@@ -1,0 +1,116 @@
+# Xyvenra Cloud
+
+![Xyvenra Cloud](assets/logo.png)
+
+Deploy and manage **Xyvenra Cloud** static sites from Cursor, Claude Code or any MCP client. It works like the Vercel and Netlify plugins, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.0.
+
+The package contains:
+
+- A bundled TypeScript MCP server (stdio, plus an optional streamable HTTP mode).
+- Cursor plugin packaging: `.cursor-plugin/plugin.json`, `mcp.json` and `skills/`.
+- Claude Code plugin packaging: `.claude-plugin/plugin.json` and `.mcp.json`.
+
+## Tools
+
+| Tool | Kind | What it does | Xyvenra route |
+|---|---|---|---|
+| `cloud_status` | read | Cloud snapshot: every site with `published` and `updated_at` (use it to confirm a deploy), the capability summary, and Free tier info. | `GET /api/platform/v1/status` |
+| `cloud_list_sites` | read | Lists your sites with ids, slugs and public URLs. | `GET /api/platform/v1/projects?product=cloud` |
+| `cloud_get_site` | read | Reads one site, including its published HTML (`includeHtml: false` to skip it). | `POST /api/mcp` → `project` (`get`) |
+| `cloud_create_site` | write | Creates a site (`name`, `slug`). Free plan caps are reported and never retried. | `POST /api/platform/v1/projects` |
+| `cloud_deploy` | write, replaces live page | Publishes one self-contained HTML page (≤180 KB) from `html`, a local `htmlPath`, or a saved Studio project. Returns `deploymentId` and URLs. | `POST /api/platform/v1/deploy` |
+| `cloud_env_list` | read | Lists site env vars as metadata only. Values are never returned. | `GET /api/platform/v1/env` |
+| `cloud_env_set` | write | Creates an env var (`secret` by default, or `public`). | `POST /api/platform/v1/env` |
+| `cloud_env_update` | write | Replaces an env var value or exposure. | `PATCH /api/platform/v1/env` |
+| `cloud_env_delete` | destructive | Deletes an env var. | `POST /api/mcp` → `env_vars` (`delete`) |
+
+Every tool has MCP annotations (`readOnlyHint`, `destructiveHint`, …), so clients can ask for approval before destructive calls.
+
+## Install
+
+You need Node.js 20 or newer and your own Xyvenra **platform API key** (`xyv_plat_…`). Create one at https://xyvenra.com/app/keys. The key stays in your plugin host's settings or your environment. It is never stored in this plugin, and the server never prints it.
+
+| Setting | Required | Default |
+|---|---|---|
+| `XYVENRA_API_KEY` | yes | — |
+| `XYVENRA_API_URL` | no | `https://xyvenra.com` (must be https; http is allowed only for localhost) |
+
+The MCP server ships prebuilt as `dist/server.mjs`, a single file with no runtime dependencies, so you don't need to run `npm install` to use it.
+
+### Cursor
+
+1. Add this repository as a plugin marketplace (see the root README), or copy this folder to `~/.cursor/plugins/local/xyvenra-cloud/`.
+2. Open **Plugins → Xyvenra Cloud → Configure** and set `XYVENRA_API_KEY`.
+3. `mcp.json` starts `node ${CURSOR_PLUGIN_ROOT}/dist/server.mjs`. Skills in `skills/` load automatically.
+
+### Claude Code
+
+1. Export the key in the shell that starts Claude Code: `export XYVENRA_API_KEY=…` (add it to your shell profile or a secrets manager, not to a repo).
+2. Add the plugin, with `/plugin marketplace add LAHutchins91/xyvenra-plugins` then `/plugin install xyvenra-cloud@xyvenra-plugins`, or with `claude --plugin-dir ./plugins/xyvenra-cloud` for local testing.
+3. `.mcp.json` starts `node ${CLAUDE_PLUGIN_ROOT}/dist/server.mjs`.
+
+### Any MCP client (stdio)
+
+```json
+{ "mcpServers": { "xyvenra-cloud": { "command": "node", "args": ["/path/to/xyvenra-cloud/dist/server.mjs"], "env": { "XYVENRA_API_KEY": "<your key>" } } } }
+```
+
+### Streamable HTTP
+
+```bash
+XYVENRA_API_KEY=… node dist/server.mjs --http --port 8931   # serves POST http://127.0.0.1:8931/mcp
+```
+
+- The HTTP mode is stateless and binds to `127.0.0.1` by default (`--host` or `XYVENRA_MCP_HOST` to change it).
+- Requests from a non-localhost `Origin` are refused.
+- A client may send its own `Authorization: Bearer xyv_plat_…`. That key is used for that request instead of `XYVENRA_API_KEY`.
+- `GET /healthz` is a liveness check.
+
+## How it talks to Xyvenra
+
+The plugin uses only the routes that accept a platform API key:
+
+- `/api/platform/v1/*` (REST)
+- the hosted Xyvenra MCP `POST /api/mcp`, with JSON-RPC `tools/call`. This is used only where REST can't express the action: env var delete, because `DELETE /api/platform/v1/env` ignores its arguments, and reading one Cloud site.
+
+Every request sends `Authorization: Bearer <XYVENRA_API_KEY>`. Responses are scrubbed of anything shaped like a Xyvenra token before they reach the model, and env values are never returned (metadata only). Platform keys allow 60 requests per minute.
+
+## Development
+
+```bash
+npm install
+npm run build     # tsc --noEmit + bundle to dist/server.mjs
+npm test          # unit tests (mocked HTTP), HTTP transport test, bundle freshness, end-to-end stdio test
+```
+
+- The end-to-end test runs the committed bundle over stdio against a local in-memory stand-in for the platform API (`test/fake-xyvenra.ts`). It never touches the live API.
+- `src/client.ts` and `src/runtime.ts` are shared with the other Xyvenra plugins and must stay identical across them.
+
+## Not available with a platform key
+
+These Xyvenra features exist, but their routes don't accept a platform API key. This plugin leaves them out rather than widening backend auth:
+
+- Custom domains: `/api/cloud/sites/{id}/domains` and `static-domains` need browser sign-in. Free domain limits are enforced there, so this plugin doesn't touch domains.
+- Deployment history and runtime logs: `/api/cloud/sites/{id}/deployments` and `/logs` need browser sign-in. Deploy status comes from the deploy response plus `cloud_status`.
+- ZIP uploads and CI preview links: `/api/cloud/v1/{siteId}` needs a site-scoped `xyv_cloud_` deploy key, not a platform key.
+- Previews, branch previews, revisions and rollback, protection, forms, analytics, cron jobs, runtime, GitHub import, and site rename or delete: browser sign-in only.
+- Server runtime: Cloud is static, so there are no functions.
+
+## Skills
+
+`skills/xyvenra-cloud/SKILL.md` teaches the agent the workflow, limits, Free plan behavior, and safety rules for Xyvenra Cloud.
+
+## License
+
+MIT © 2026 Ouroboros Apps LLC
+
+## Free vs paid
+
+Prices come from the Xyvenra billing catalog. Your own model or Expo provider bills you directly. Installing this plugin never starts a purchase, and the plugin itself is free (MIT).
+
+| Plan | Price | What you get |
+|---|---|---|
+| **Free** | $0, no card | 3 static sites; 100 GB bandwidth a month; 100 deploys a day; 4 MB deploy ZIP; 5 saved versions per site; 1 custom domain per site |
+| **Pro** | $12/month or $120/year | catalog price; checkout opens separately |
+
+Xyvenra All-in (all five products, starter plan of each): $29/month or $290/year, catalog price. Details: https://xyvenra.com/#pricing

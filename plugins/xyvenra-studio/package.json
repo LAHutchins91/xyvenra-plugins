@@ -1,0 +1,32 @@
+{
+  "name": "@xyvenra/studio-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for Xyvenra Studio (stdio and streamable HTTP), authenticated with your own Xyvenra platform API key.",
+  "license": "MIT",
+  "author": "Ouroboros Apps LLC",
+  "homepage": "https://xyvenra.com",
+  "type": "module",
+  "bin": {
+    "xyvenra-studio-mcp": "dist/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "bundle": "node scripts/bundle.mjs",
+    "build": "npm run typecheck && npm run bundle",
+    "test": "node --import tsx --test --test-concurrency=1 test/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "0.28.2",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  }
+}

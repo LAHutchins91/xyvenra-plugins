@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "xyvenra-code": {
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/dist/server.mjs"
+      ],
+      "env": {
+        "XYVENRA_API_KEY": "${XYVENRA_API_KEY}",
+        "XYVENRA_API_URL": "${XYVENRA_API_URL}"
+      }
+    }
+  }
+}

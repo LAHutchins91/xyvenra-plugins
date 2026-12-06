@@ -1,0 +1,20 @@
+{
+  "name": "xyvenra-data",
+  "version": "0.1.0",
+  "description": "Work with Xyvenra Data from your agent: projects, typed tables, safe structured record queries, private files, exports and env vars, using your own Xyvenra platform API key.",
+  "author": {
+    "name": "Ouroboros Apps LLC",
+    "email": "ouroborosplugins@gmail.com",
+    "url": "https://xyvenra.com"
+  },
+  "homepage": "https://xyvenra.com",
+  "license": "MIT",
+  "keywords": [
+    "xyvenra",
+    "xyvenra data",
+    "database",
+    "tables",
+    "records",
+    "mcp"
+  ]
+}

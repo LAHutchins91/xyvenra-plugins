@@ -1,0 +1,18 @@
+{
+  "name": "xyvenra-studio",
+  "version": "0.1.0",
+  "description": "Read, save and export Studio projects without publishing or starting builds. Uses your own Xyvenra platform API key.",
+  "author": {
+    "name": "Ouroboros Apps LLC",
+    "email": "ouroborosplugins@gmail.com",
+    "url": "https://xyvenra.com"
+  },
+  "homepage": "https://xyvenra.com",
+  "license": "MIT",
+  "keywords": [
+    "xyvenra",
+    "xyvenra studio",
+    "mcp",
+    "developer tools"
+  ]
+}

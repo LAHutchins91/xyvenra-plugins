@@ -1,0 +1,128 @@
+# Xyvenra Data
+
+![Xyvenra Data](assets/logo.png)
+
+Work with **Xyvenra Data** projects, tables, records and files from Cursor, Claude Code or any MCP client. It works like the Supabase plugin, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.0.
+
+The package contains:
+
+- A bundled TypeScript MCP server (stdio, plus an optional streamable HTTP mode).
+- Cursor plugin packaging: `.cursor-plugin/plugin.json`, `mcp.json` and `skills/`.
+- Claude Code plugin packaging: `.claude-plugin/plugin.json` and `.mcp.json`.
+
+## Tools
+
+| Tool | Kind | What it does | Xyvenra route |
+|---|---|---|---|
+| `data_list_projects` | read | Lists your Data projects. | `GET /api/platform/v1/projects?product=data` |
+| `data_create_project` | write | Creates a project. Free plan refusals are flagged and never retried. | `POST /api/platform/v1/projects` |
+| `data_list_tables` | read | Lists tables with their column specs. | `POST /api/platform/v1/database` (`list_tables`) |
+| `data_create_table` | write | Creates a table with 1–24 typed columns (`text`, `number`, `boolean`, `json`). | `database` (`create_table`) |
+| `data_delete_table` | destructive | Deletes a table and its records. Requires `confirm` set to the exact table name. | `database` (`delete_table`) |
+| `data_query_records` | read | Safe structured query: filter, op, value, text search, order, limit and cursor or offset. No raw SQL. | `database` (`list_records`) |
+| `data_list_changes` | read | Polls records updated after `since`. | `database` (`list_changes`) |
+| `data_get_record` | read | Reads one record. | `database` (`get_record`) |
+| `data_create_records` | write | Inserts one record or a batch of up to 250. | `database` (`create_record`) |
+| `data_update_record` | write | Patches a record, with an optional `expectedUpdatedAt` conflict check. | `database` (`update_record`) |
+| `data_delete_record` | destructive | Deletes a record. | `database` (`delete_record`) |
+| `data_files_list` | read | Lists private files. | `GET /api/platform/v1/files` |
+| `data_files_upload` | write | Uploads a file from `filePath` or base64 (≤1 MB). | `POST /api/platform/v1/files` (`upload`) |
+| `data_files_download` | write | Downloads a file, optionally saving it to `savePath` (never overwrites). Not read-only, because `savePath` writes a local file. | `POST /api/platform/v1/files` (`download`) |
+| `data_files_delete` | destructive | Deletes a private file. | `POST /api/platform/v1/files` (`delete`) |
+| `data_export` | read | JSON snapshot of a project. | `POST /api/platform/v1/export` |
+| `data_env_list` | read | Lists project env vars as metadata only. Values are never returned. | `GET /api/platform/v1/env` |
+| `data_env_set` | write | Creates an env var. | `POST /api/platform/v1/env` |
+| `data_env_update` | write | Replaces an env var. | `PATCH /api/platform/v1/env` |
+| `data_env_delete` | destructive | Deletes an env var. | `POST /api/mcp` → `env_vars` (`delete`) |
+
+Every tool has MCP annotations (`readOnlyHint`, `destructiveHint`, …), so clients can ask for approval before destructive calls.
+
+## Install
+
+You need Node.js 20 or newer and your own Xyvenra **platform API key** (`xyv_plat_…`). Create one at https://xyvenra.com/app/keys. The key stays in your plugin host's settings or your environment. It is never stored in this plugin, and the server never prints it.
+
+| Setting | Required | Default |
+|---|---|---|
+| `XYVENRA_API_KEY` | yes | — |
+| `XYVENRA_API_URL` | no | `https://xyvenra.com` (must be https; http is allowed only for localhost) |
+
+The MCP server ships prebuilt as `dist/server.mjs`, a single file with no runtime dependencies, so you don't need to run `npm install` to use it.
+
+### Cursor
+
+1. Add this repository as a plugin marketplace (see the root README), or copy this folder to `~/.cursor/plugins/local/xyvenra-data/`.
+2. Open **Plugins → Xyvenra Data → Configure** and set `XYVENRA_API_KEY`.
+3. `mcp.json` starts `node ${CURSOR_PLUGIN_ROOT}/dist/server.mjs`. Skills in `skills/` load automatically.
+
+### Claude Code
+
+1. Export the key in the shell that starts Claude Code: `export XYVENRA_API_KEY=…` (add it to your shell profile or a secrets manager, not to a repo).
+2. Add the plugin, with `/plugin marketplace add LAHutchins91/xyvenra-plugins` then `/plugin install xyvenra-data@xyvenra-plugins`, or with `claude --plugin-dir ./plugins/xyvenra-data` for local testing.
+3. `.mcp.json` starts `node ${CLAUDE_PLUGIN_ROOT}/dist/server.mjs`.
+
+### Any MCP client (stdio)
+
+```json
+{ "mcpServers": { "xyvenra-data": { "command": "node", "args": ["/path/to/xyvenra-data/dist/server.mjs"], "env": { "XYVENRA_API_KEY": "<your key>" } } } }
+```
+
+### Streamable HTTP
+
+```bash
+XYVENRA_API_KEY=… node dist/server.mjs --http --port 8931   # serves POST http://127.0.0.1:8931/mcp
+```
+
+- The HTTP mode is stateless and binds to `127.0.0.1` by default (`--host` or `XYVENRA_MCP_HOST` to change it).
+- Requests from a non-localhost `Origin` are refused.
+- A client may send its own `Authorization: Bearer xyv_plat_…`. That key is used for that request instead of `XYVENRA_API_KEY`.
+- `GET /healthz` is a liveness check.
+
+## How it talks to Xyvenra
+
+The plugin uses only the routes that accept a platform API key:
+
+- `/api/platform/v1/*` (REST)
+- the hosted Xyvenra MCP `POST /api/mcp`, with JSON-RPC `tools/call`. This is used only where REST can't express the action: env var delete, because `DELETE /api/platform/v1/env` ignores its arguments, and reading one Cloud site.
+
+Every request sends `Authorization: Bearer <XYVENRA_API_KEY>`. Responses are scrubbed of anything shaped like a Xyvenra token before they reach the model, and env values are never returned (metadata only). Platform keys allow 60 requests per minute.
+
+## Development
+
+```bash
+npm install
+npm run build     # tsc --noEmit + bundle to dist/server.mjs
+npm test          # unit tests (mocked HTTP), HTTP transport test, bundle freshness, end-to-end stdio test
+```
+
+- The end-to-end test runs the committed bundle over stdio against a local in-memory stand-in for the platform API (`test/fake-xyvenra.ts`). It never touches the live API.
+- `src/client.ts` and `src/runtime.ts` are shared with the other Xyvenra plugins and must stay identical across them.
+
+## Not available with a platform key
+
+These Xyvenra features exist, but their routes don't accept a platform API key. This plugin leaves them out rather than widening backend auth:
+
+- Auth settings and app users: `/api/data/v1/{project}/auth/settings` and `/auth/users` need a project-scoped `xyv_data_` key, not a platform key.
+- Project API keys (list, create, rotate, revoke): `/api/data/keys` and `/api/data/v1/{project}/keys/*` need browser sign-in.
+- Usage snapshot and capabilities: `/api/data/v1/{project}/usage` and `/capabilities` need a project key or browser sign-in.
+- Storage buckets, signed URLs, grants, functions, cron, realtime, vector search, import, restore, and project or table rename: project key or browser sign-in only.
+- Raw SQL: not offered by Xyvenra. Queries go through the structured `database` API.
+
+## Skills
+
+`skills/xyvenra-data/SKILL.md` teaches the agent the workflow, limits, Free plan behavior, and safety rules for Xyvenra Data.
+
+## License
+
+MIT © 2026 Ouroboros Apps LLC
+
+## Free vs paid
+
+Prices come from the Xyvenra billing catalog. Your own model or Expo provider bills you directly. Installing this plugin never starts a purchase, and the plugin itself is free (MIT).
+
+| Plan | Price | What you get |
+|---|---|---|
+| **Free** | $0, no card | 3 projects; 10 tables per project; 500 MB database per project; 1 GB file storage; 5 GB egress a month; 50,000 app users a month; 200 realtime connections |
+| **Pro** | $15/month or $150/year | catalog price; checkout opens separately |
+| **Team** | $149/month or $1,490/year | catalog price; checkout opens separately |
+
+Xyvenra All-in (all five products, starter plan of each): $29/month or $290/year, catalog price. Details: https://xyvenra.com/#pricing

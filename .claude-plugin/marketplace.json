@@ -1,0 +1,103 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "xyvenra-plugins",
+  "owner": {
+    "name": "Ouroboros Apps LLC",
+    "email": "ouroborosplugins@gmail.com"
+  },
+  "metadata": {
+    "description": "Xyvenra Cloud, Data, Code, Mobile and Studio plugins by Ouroboros."
+  },
+  "plugins": [
+    {
+      "name": "xyvenra-cloud",
+      "source": "./plugins/xyvenra-cloud",
+      "description": "Xyvenra Cloud by Ouroboros: Deploy and manage Xyvenra Cloud static sites from your agent.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ouroboros Apps LLC",
+        "email": "ouroborosplugins@gmail.com"
+      },
+      "homepage": "https://xyvenra.com",
+      "license": "MIT",
+      "keywords": [
+        "xyvenra",
+        "cloud",
+        "mcp"
+      ],
+      "category": "development"
+    },
+    {
+      "name": "xyvenra-data",
+      "source": "./plugins/xyvenra-data",
+      "description": "Xyvenra Data by Ouroboros: Work with Xyvenra Data projects, tables, records and files from your agent.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ouroboros Apps LLC",
+        "email": "ouroborosplugins@gmail.com"
+      },
+      "homepage": "https://xyvenra.com",
+      "license": "MIT",
+      "keywords": [
+        "xyvenra",
+        "data",
+        "mcp"
+      ],
+      "category": "development"
+    },
+    {
+      "name": "xyvenra-code",
+      "source": "./plugins/xyvenra-code",
+      "description": "Xyvenra Code by Ouroboros: Read Xyvenra Code workspace status and manage stored environment variables from your agent.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ouroboros Apps LLC",
+        "email": "ouroborosplugins@gmail.com"
+      },
+      "homepage": "https://xyvenra.com",
+      "license": "MIT",
+      "keywords": [
+        "xyvenra",
+        "code",
+        "mcp"
+      ],
+      "category": "development"
+    },
+    {
+      "name": "xyvenra-mobile",
+      "source": "./plugins/xyvenra-mobile",
+      "description": "Xyvenra Mobile by Ouroboros: Create, read and export Xyvenra Mobile Expo starter drafts from your agent.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ouroboros Apps LLC",
+        "email": "ouroborosplugins@gmail.com"
+      },
+      "homepage": "https://xyvenra.com",
+      "license": "MIT",
+      "keywords": [
+        "xyvenra",
+        "mobile",
+        "mcp"
+      ],
+      "category": "development"
+    },
+    {
+      "name": "xyvenra-studio",
+      "source": "./plugins/xyvenra-studio",
+      "description": "Xyvenra Studio by Ouroboros: Create, read, save and export Xyvenra Studio projects from your agent.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Ouroboros Apps LLC",
+        "email": "ouroborosplugins@gmail.com"
+      },
+      "homepage": "https://xyvenra.com",
+      "license": "MIT",
+      "keywords": [
+        "xyvenra",
+        "studio",
+        "mcp"
+      ],
+      "category": "development"
+    }
+  ]
+}

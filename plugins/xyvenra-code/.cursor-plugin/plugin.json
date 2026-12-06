@@ -1,0 +1,40 @@
+{
+  "name": "xyvenra-code",
+  "displayName": "Xyvenra Code by Ouroboros",
+  "version": "0.1.0",
+  "description": "Read Code workspace availability and manage stored settings. Uses your own Xyvenra platform API key.",
+  "author": {
+    "name": "Ouroboros Apps LLC",
+    "email": "ouroborosplugins@gmail.com",
+    "url": "https://xyvenra.com"
+  },
+  "homepage": "https://xyvenra.com",
+  "license": "MIT",
+  "keywords": [
+    "xyvenra",
+    "xyvenra code",
+    "mcp",
+    "developer tools"
+  ],
+  "logo": "assets/logo.png",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "XYVENRA_API_KEY": {
+        "type": "string",
+        "title": "Xyvenra platform API key",
+        "description": "Your own xyv_plat_ key from https://xyvenra.com/app/keys. Stored by the plugin host, never in this plugin."
+      },
+      "XYVENRA_API_URL": {
+        "type": "string",
+        "title": "Xyvenra API URL",
+        "description": "Optional. Defaults to https://xyvenra.com.",
+        "default": "https://xyvenra.com"
+      }
+    },
+    "required": [
+      "XYVENRA_API_KEY"
+    ]
+  },
+  "mcpServers": "./mcp.json"
+}
