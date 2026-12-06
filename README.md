@@ -2,7 +2,7 @@
 
 ![Xyvenra](public/brand/xyvenra-mark.svg)
 
-Five MCP plugins for [Xyvenra](https://xyvenra.com), for Cursor, Claude Code and any MCP client. Each plugin is a small local MCP server (stdio, optional loopback HTTP) that uses your own Xyvenra platform API key. This repository holds only the plugin client packages. No server code.
+Five MCP plugins for [Xyvenra](https://xyvenra.com), for Cursor, Claude Code and other compatible MCP clients. Each product has a hosted Streamable HTTP endpoint and a local MCP package (stdio, optional loopback HTTP). The local package uses your own Xyvenra platform API key. This repository holds the plugin client packages and listing metadata.
 
 | Plugin | What it does | Install name |
 |---|---|---|
@@ -24,6 +24,22 @@ Five MCP plugins for [Xyvenra](https://xyvenra.com), for Cursor, Claude Code and
 Claude Code asks for your Xyvenra key when you enable the plugin and stores it for you.
 
 **Cursor**: add this repository as a plugin marketplace (or copy a plugin folder to `~/.cursor/plugins/local/`), then set `XYVENRA_API_KEY` under Plugins, Configure.
+
+**Cursor directory status:** submitted December 6, 2026 at 12:26 AM Eastern; still under review.
+
+### Hosted remote MCP (live)
+
+Add the product URL to a client that supports Streamable HTTP and follow its Xyvenra sign-in flow.
+
+| Plugin | Remote endpoint |
+|---|---|
+| Xyvenra Cloud by Ouroboros | `https://xyvenra.com/mcp/cloud` |
+| Xyvenra Data by Ouroboros | `https://xyvenra.com/mcp/data` |
+| Xyvenra Code by Ouroboros | `https://xyvenra.com/mcp/code` |
+| Xyvenra Mobile by Ouroboros | `https://xyvenra.com/mcp/mobile` |
+| Xyvenra Studio by Ouroboros | `https://xyvenra.com/mcp/studio` |
+
+The local packages and their optional loopback HTTP adapters remain available below. Each registry descriptor retains its existing MCPB/stdio package alongside the remote endpoint.
 
 ### Without npm: GitHub Releases (v0.1.1)
 
@@ -73,7 +89,7 @@ Create your key at https://xyvenra.com/app/keys (Node.js 20 or newer required). 
 
 ## Pricing
 
-The plugins are free and MIT licensed. Xyvenra products have a Free plan each; paid plans are listed in each plugin's README under "Free vs paid" and at https://xyvenra.com/#pricing. No tax is added on top of listed prices.
+The plugins are free and MIT licensed. Xyvenra products have a Free plan each; paid plans are listed in each plugin's README under "Free vs paid" and at https://xyvenra.com/#pricing.
 
 ## License
 

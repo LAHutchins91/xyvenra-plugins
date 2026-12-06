@@ -46,7 +46,9 @@
   "files": [
     "dist/server.mjs",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "assets/logo.png",
+    "skills/xyvenra-cloud/SKILL.md"
   ],
   "publishConfig": {
     "access": "public"
