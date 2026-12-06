@@ -57,7 +57,7 @@ The MCP server ships prebuilt as `dist/server.mjs`, a single file with no runtim
 
 ### Claude Code
 
-1. Export the key in the shell that starts Claude Code: `export XYVENRA_API_KEY=…` (add it to your shell profile or a secrets manager, not to a repo).
+1. Claude Code asks for your Xyvenra platform API key when you enable the plugin and keeps it in its own settings (nothing to export).
 2. Add the plugin, with `/plugin marketplace add LAHutchins91/xyvenra-plugins` then `/plugin install xyvenra-data@xyvenra-plugins`, or with `claude --plugin-dir ./plugins/xyvenra-data` for local testing.
 3. `.mcp.json` starts `node ${CLAUDE_PLUGIN_ROOT}/dist/server.mjs`.
 

@@ -6,8 +6,7 @@
         "${CLAUDE_PLUGIN_ROOT}/dist/server.mjs"
       ],
       "env": {
-        "XYVENRA_API_KEY": "${XYVENRA_API_KEY}",
-        "XYVENRA_API_URL": "${XYVENRA_API_URL:-https://xyvenra.com}"
+        "XYVENRA_API_KEY": "${user_config.XYVENRA_API_KEY}"
       }
     }
   }

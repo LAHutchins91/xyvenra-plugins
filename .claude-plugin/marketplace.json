@@ -13,7 +13,7 @@
       "name": "xyvenra-cloud",
       "source": "./plugins/xyvenra-cloud",
       "description": "Xyvenra Cloud by Ouroboros: Deploy and manage Xyvenra Cloud static sites from your agent.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -31,7 +31,7 @@
       "name": "xyvenra-data",
       "source": "./plugins/xyvenra-data",
       "description": "Xyvenra Data by Ouroboros: Work with Xyvenra Data projects, tables, records and files from your agent.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -49,7 +49,7 @@
       "name": "xyvenra-code",
       "source": "./plugins/xyvenra-code",
       "description": "Xyvenra Code by Ouroboros: Read Xyvenra Code workspace status and manage stored environment variables from your agent.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -67,7 +67,7 @@
       "name": "xyvenra-mobile",
       "source": "./plugins/xyvenra-mobile",
       "description": "Xyvenra Mobile by Ouroboros: Create, read and export Xyvenra Mobile Expo starter drafts from your agent.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -85,7 +85,7 @@
       "name": "xyvenra-studio",
       "source": "./plugins/xyvenra-studio",
       "description": "Xyvenra Studio by Ouroboros: Create, read, save and export Xyvenra Studio projects from your agent.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"

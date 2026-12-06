@@ -21,7 +21,7 @@ Five MCP plugins for [Xyvenra](https://xyvenra.com), for Cursor, Claude Code and
 /plugin install xyvenra-cloud@xyvenra-plugins
 ```
 
-Export `XYVENRA_API_KEY` in the shell that starts Claude Code.
+Claude Code asks for your Xyvenra key when you enable the plugin and stores it for you.
 
 **Cursor**: add this repository as a plugin marketplace (or copy a plugin folder to `~/.cursor/plugins/local/`), then set `XYVENRA_API_KEY` under Plugins, Configure.
 

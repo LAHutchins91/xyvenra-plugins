@@ -14,5 +14,14 @@
     "xyvenra mobile",
     "mcp",
     "developer tools"
-  ]
+  ],
+  "userConfig": {
+    "XYVENRA_API_KEY": {
+      "type": "string",
+      "title": "Xyvenra platform API key",
+      "description": "Your own xyv_plat_ key from https://xyvenra.com/app/keys. Stored by Claude Code, never in this plugin.",
+      "sensitive": true,
+      "required": true
+    }
+  }
 }
