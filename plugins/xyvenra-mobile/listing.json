@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "name": "Xyvenra Mobile by Ouroboros",
+  "slug": "xyvenra-mobile",
+  "version": "0.1.1",
+  "publisher": "Ouroboros Apps LLC",
+  "listingStatus": "draft_not_published",
+  "tagline": "Create, review, save and export your Mobile starter projects through MCP.",
+  "description": "Xyvenra Mobile by Ouroboros lets a compatible MCP assistant work with saved Mobile Expo starter projects on your Xyvenra account. List existing projects, create a starter, read its current draft, replace it deliberately, or export its source ZIP. You can also manage stored environment-variable settings and read next-step guidance. Every tool is scoped to Mobile and the authenticated owner.\n\nBefore saving, the assistant must read the current draft and supply its exact revision. A conflict requires a fresh read and reconciliation, helping prevent accidental overwrites. Secret values stay hidden in tool responses. Export returns ZIP bytes; saving those bytes locally requires a separate, authorized host action.\n\nThis plugin does not run Expo, start hosted builds, submit to app stores, publish applications, or purchase credits. Builds use your own Expo account, which bills you directly. Connect with a protected Xyvenra platform API key and Node.js 20 or newer. Both stdio and optional loopback HTTP are supported.\n\nThe mobile_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
+  "tools": [
+    {
+      "name": "mobile_list_projects",
+      "summary": "List owned projects for this product."
+    },
+    {
+      "name": "mobile_create_project",
+      "summary": "Create one owned saved starter without publishing."
+    },
+    {
+      "name": "mobile_get_project",
+      "summary": "Read one owned project and its current source or draft."
+    },
+    {
+      "name": "mobile_save_project",
+      "summary": "Save an explicitly supplied replacement after reading the current project."
+    },
+    {
+      "name": "mobile_export_project",
+      "summary": "Return the owned source ZIP as bytes without publishing or writing local files."
+    },
+    {
+      "name": "mobile_env_list",
+      "summary": "List stored variable metadata without revealing secrets."
+    },
+    {
+      "name": "mobile_env_set",
+      "summary": "Create or replace one scoped stored variable."
+    },
+    {
+      "name": "mobile_env_update",
+      "summary": "Replace an existing scoped stored variable."
+    },
+    {
+      "name": "mobile_env_delete",
+      "summary": "Delete the specifically requested stored variable."
+    },
+    {
+      "name": "mobile_guidance_read",
+      "summary": "Read next-step guidance without accepting or executing it."
+    },
+    {
+      "name": "mobile_plan",
+      "summary": "Read the actual account plan and usage; unreadable counters remain unknown."
+    }
+  ],
+  "pricing": {
+    "currency": "USD",
+    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "free": {
+      "priceMonthly": 0,
+      "limits": {
+        "saved_projects": 10,
+        "starter_exports_monthly": 100,
+        "xyvenra_build_credits": 0
+      },
+      "availability": "Catalog Free quotas; server activation and actual account eligibility determine access. No provider usage is included."
+    },
+    "paid": [
+      {
+        "key": "mobile-starter",
+        "tier": "Starter",
+        "priceMonthly": 5,
+        "priceYearly": 50,
+        "trialDays": 0,
+        "catalogOffered": false,
+        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
+        "usage": "Strictly bring-your-own-Expo: the customer connects their own Expo token and GitHub workflow, and Expo bills the customer directly. $0 bundled Expo build credits, $0 build concurrencies, and $0 EAS Update MAUs. No Xyvenra EAS overage billing."
+      },
+      {
+        "key": "mobile-production",
+        "tier": "Production",
+        "priceMonthly": 19,
+        "priceYearly": 190,
+        "trialDays": 0,
+        "catalogOffered": false,
+        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
+        "usage": "Strictly bring-your-own-Expo: starter exports, release tracking and workflow guidance in customer-owned Expo and GitHub accounts, and Expo bills the customer directly. $0 bundled Expo build credits, $0 build concurrencies, and $0 EAS Update MAUs. No Xyvenra EAS overage billing. Currently the same workspace features as Mobile Starter."
+      }
+    ],
+    "allIn": {
+      "key": "xyvenra-all-in",
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includedPlan": "mobile-starter",
+      "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
+    },
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+  },
+  "iconPath": "assets/logo.png",
+  "keywords": [
+    "Xyvenra",
+    "mobile",
+    "MCP",
+    "Cursor",
+    "Claude Code",
+    "developer tools",
+    "Ouroboros"
+  ],
+  "homepageUrl": "https://xyvenra.com",
+  "supportUrl": "https://xyvenra.com/docs/mobile",
+  "requirements": [
+    "Node.js 20 or newer",
+    "Compatible MCP host",
+    "Your own Xyvenra platform API key in protected host settings"
+  ],
+  "sourceFiles": [
+    "src/tools.ts"
+  ],
+  "reviewNotes": [
+    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
+    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
+  ],
+  "toolCount": 11,
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+}

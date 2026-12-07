@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "name": "Xyvenra Studio by Ouroboros",
+  "slug": "xyvenra-studio",
+  "version": "0.1.1",
+  "publisher": "Ouroboros Apps LLC",
+  "listingStatus": "draft_not_published",
+  "tagline": "Review, manage and export saved Studio app source from your assistant.",
+  "description": "Xyvenra Studio by Ouroboros connects a compatible MCP assistant to saved Studio browser apps on your Xyvenra account. Find projects, create a saved starter, read existing HTML and source files, save a deliberate replacement, or export the project ZIP. Stored environment-variable settings and next-step guidance are available through separate tools, with requests scoped to Studio and the authenticated owner.\n\nRead the current project before changing it. Studio saves can replace the full source map and do not currently provide a revision precondition, so coordinate concurrent edits carefully. Secret values remain hidden in tool responses. ZIP export returns bytes without writing local files or publishing a site.\n\nThe package does not generate an app with AI, call a model, deploy a website, or purchase an upgrade. Studio generation allowances belong to the product; you provide your own model key and the provider bills you directly. Use Node.js 20 or newer with a protected platform API key, over stdio or optional loopback HTTP.\n\nThe studio_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
+  "tools": [
+    {
+      "name": "studio_list_projects",
+      "summary": "List owned projects for this product."
+    },
+    {
+      "name": "studio_create_project",
+      "summary": "Create one owned saved starter without publishing."
+    },
+    {
+      "name": "studio_get_project",
+      "summary": "Read one owned project and its current source or draft."
+    },
+    {
+      "name": "studio_save_project",
+      "summary": "Save an explicitly supplied replacement after reading the current project."
+    },
+    {
+      "name": "studio_export_project",
+      "summary": "Return the owned source ZIP as bytes without publishing or writing local files."
+    },
+    {
+      "name": "studio_env_list",
+      "summary": "List stored variable metadata without revealing secrets."
+    },
+    {
+      "name": "studio_env_set",
+      "summary": "Create or replace one scoped stored variable."
+    },
+    {
+      "name": "studio_env_update",
+      "summary": "Replace an existing scoped stored variable."
+    },
+    {
+      "name": "studio_env_delete",
+      "summary": "Delete the specifically requested stored variable."
+    },
+    {
+      "name": "studio_guidance_read",
+      "summary": "Read next-step guidance without accepting or executing it."
+    },
+    {
+      "name": "studio_plan",
+      "summary": "Read the actual account plan and usage; unreadable counters remain unknown."
+    }
+  ],
+  "pricing": {
+    "currency": "USD",
+    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "free": {
+      "priceMonthly": 0,
+      "limits": {
+        "generations_monthly": 20,
+        "generations_per_minute": 6,
+        "saved_projects": 10,
+        "project_bytes": 500000
+      },
+      "availability": "Catalog Free quotas; server activation and actual account eligibility determine access. No provider usage is included."
+    },
+    "paid": [
+      {
+        "key": "app-builder-standard",
+        "tier": "Standard",
+        "priceMonthly": 9,
+        "priceYearly": 90,
+        "trialDays": 0,
+        "catalogOffered": false,
+        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
+        "usage": "100 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), saved projects, source ZIP export and publishing to a Cloud site. Custom domains require verified ownership and working DNS. Context capacity depends on your provider and model."
+      },
+      {
+        "key": "app-builder-pro",
+        "tier": "Pro",
+        "priceMonthly": 49,
+        "priceYearly": 490,
+        "trialDays": 0,
+        "catalogOffered": false,
+        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
+        "usage": "750 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), with the same editing and publishing features as Standard. Context capacity depends on your provider and model."
+      }
+    ],
+    "allIn": {
+      "key": "xyvenra-all-in",
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includedPlan": "app-builder-standard",
+      "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
+    },
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+  },
+  "iconPath": "assets/logo.png",
+  "keywords": [
+    "Xyvenra",
+    "studio",
+    "MCP",
+    "Cursor",
+    "Claude Code",
+    "developer tools",
+    "Ouroboros"
+  ],
+  "homepageUrl": "https://xyvenra.com",
+  "supportUrl": "https://xyvenra.com/docs/studio",
+  "requirements": [
+    "Node.js 20 or newer",
+    "Compatible MCP host",
+    "Your own Xyvenra platform API key in protected host settings"
+  ],
+  "sourceFiles": [
+    "src/tools.ts"
+  ],
+  "reviewNotes": [
+    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
+    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
+  ],
+  "toolCount": 11,
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+}

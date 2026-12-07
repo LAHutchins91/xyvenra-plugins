@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "name": "Xyvenra Cloud by Ouroboros",
+  "slug": "xyvenra-cloud",
+  "version": "0.1.1",
+  "publisher": "Ouroboros Apps LLC",
+  "listingStatus": "draft_not_published",
+  "tagline": "Publish static sites and manage Cloud settings from your assistant.",
+  "description": "Xyvenra Cloud by Ouroboros connects your MCP assistant to the static sites in your Xyvenra account. List sites, inspect published pages, create a site, and publish one self-contained HTML page from supplied content, a local file, or a saved Studio project. Deployments replace the live page, so review the destination and content before publishing. Read account status afterward to check the result.\n\nManage site environment variables with values hidden in tool responses. Public variables can appear in the published page; secret variables stay out of it. The plugin does not provide server functions, domain management, deployment history, ZIP deployment, or rollback. Those product workflows require their own supported interfaces.\n\nUse your own platform API key in protected host settings and Node.js 20 or newer. Stdio and optional loopback HTTP are supported. The package makes no model calls and never retries failed writes automatically. Product prices and quotas are separate from the plugin, and account eligibility determines available operations.\n\nThe cloud_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
+  "tools": [
+    {
+      "name": "cloud_status",
+      "summary": "Read the Cloud account snapshot and site publication state."
+    },
+    {
+      "name": "cloud_list_sites",
+      "summary": "List owned static sites and their public URLs."
+    },
+    {
+      "name": "cloud_get_site",
+      "summary": "Read one owned site and optionally its published HTML."
+    },
+    {
+      "name": "cloud_create_site",
+      "summary": "Create a static site without publishing content."
+    },
+    {
+      "name": "cloud_deploy",
+      "summary": "Publish a self-contained HTML page, replacing the live page."
+    },
+    {
+      "name": "cloud_env_list",
+      "summary": "List site variable metadata with values hidden."
+    },
+    {
+      "name": "cloud_env_set",
+      "summary": "Create one stored site variable."
+    },
+    {
+      "name": "cloud_env_update",
+      "summary": "Replace an existing site variable value or exposure."
+    },
+    {
+      "name": "cloud_env_delete",
+      "summary": "Delete the specifically requested stored site variable."
+    },
+    {
+      "name": "cloud_plan",
+      "summary": "Read the actual account plan and usage; unreadable counters remain unknown."
+    }
+  ],
+  "pricing": {
+    "currency": "USD",
+    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "free": {
+      "priceMonthly": 0,
+      "limits": {
+        "sites": 3,
+        "bandwidth_monthly_bytes": 100000000000,
+        "deploys_daily": 100,
+        "deploy_zip_bytes": 4000000,
+        "saved_versions_per_site": 5,
+        "custom_domains_per_site": 1,
+        "build_minutes_monthly": 0
+      },
+      "availability": "Catalog Free quotas; server activation, actual account eligibility and route-specific limits determine access."
+    },
+    "paid": [
+      {
+        "key": "deploy-pro",
+        "tier": "Pro",
+        "priceMonthly": 12,
+        "priceYearly": 120,
+        "catalogOffered": false,
+        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
+        "usage": "Static HTML and ZIP publishing, saved versions, preview links and deployment keys. Custom domains require verified ownership and working DNS. Upload and resource limits still apply; this plan does not include server hosting."
+      }
+    ],
+    "allIn": {
+      "key": "xyvenra-all-in",
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includedPlan": "deploy-pro",
+      "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
+    },
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+  },
+  "iconPath": "assets/logo.png",
+  "keywords": [
+    "Xyvenra",
+    "cloud",
+    "MCP",
+    "Cursor",
+    "Claude Code",
+    "static hosting",
+    "Ouroboros"
+  ],
+  "homepageUrl": "https://xyvenra.com",
+  "supportUrl": "https://xyvenra.com/docs/cloud",
+  "requirements": [
+    "Node.js 20 or newer",
+    "Compatible MCP host",
+    "Your own Xyvenra platform API key in protected host settings"
+  ],
+  "sourceFiles": [
+    "src/tools.ts"
+  ],
+  "reviewNotes": [
+    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
+    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
+  ],
+  "toolCount": 10,
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+}

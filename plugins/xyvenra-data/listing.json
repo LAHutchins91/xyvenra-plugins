@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "name": "Xyvenra Data by Ouroboros",
+  "slug": "xyvenra-data",
+  "version": "0.1.1",
+  "publisher": "Ouroboros Apps LLC",
+  "listingStatus": "draft_not_published",
+  "tagline": "Work with owned projects, structured records and private files from your assistant.",
+  "description": "Xyvenra Data by Ouroboros connects a compatible MCP assistant to your account-owned projects, tables, records, and private files. Create projects and typed tables, query records through structured filters, inspect changes, and export a JSON snapshot. Record updates can check the revision you read before changing data, helping prevent accidental overwrites. Table deletion requires the exact table name as confirmation.\n\nUpload and download private files within the current route limits: one megabyte per file, one hundred files and fifty megabytes per account. A download can save a new local file without overwriting an existing one. Environment-variable tools return metadata while hiding values.\n\nThis package does not run raw SQL, manage app users, create project keys, restore backups, or subscribe to realtime events. It polls record changes instead. Connect with your own platform API key in protected host settings and Node.js 20 or newer. Stdio and optional loopback HTTP are supported. Failed writes are never retried automatically, and product allowances remain subject to account eligibility.\n\nThe data_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
+  "tools": [
+    {
+      "name": "data_list_projects",
+      "summary": "List owned Data projects."
+    },
+    {
+      "name": "data_create_project",
+      "summary": "Create one Data project."
+    },
+    {
+      "name": "data_list_tables",
+      "summary": "List project tables and column definitions."
+    },
+    {
+      "name": "data_create_table",
+      "summary": "Create a table with 1 to 24 typed columns."
+    },
+    {
+      "name": "data_delete_table",
+      "summary": "Delete a table and records after exact-name confirmation."
+    },
+    {
+      "name": "data_query_records",
+      "summary": "Filter and page through the latest 250 records using structured queries."
+    },
+    {
+      "name": "data_list_changes",
+      "summary": "Poll records changed after a timestamp."
+    },
+    {
+      "name": "data_get_record",
+      "summary": "Read one record by identifier."
+    },
+    {
+      "name": "data_create_records",
+      "summary": "Insert one record or a batch of up to 250."
+    },
+    {
+      "name": "data_update_record",
+      "summary": "Patch a record with an optional revision conflict check."
+    },
+    {
+      "name": "data_delete_record",
+      "summary": "Delete the specifically requested record."
+    },
+    {
+      "name": "data_files_list",
+      "summary": "List private project file metadata."
+    },
+    {
+      "name": "data_files_upload",
+      "summary": "Upload one private file within the current 1 MB limit."
+    },
+    {
+      "name": "data_files_download",
+      "summary": "Download a private file, optionally saving a new local file."
+    },
+    {
+      "name": "data_files_delete",
+      "summary": "Delete the specifically requested private file."
+    },
+    {
+      "name": "data_export",
+      "summary": "Read a JSON snapshot of project tables and records."
+    },
+    {
+      "name": "data_env_list",
+      "summary": "List project variable metadata with values hidden."
+    },
+    {
+      "name": "data_env_set",
+      "summary": "Create one stored project variable."
+    },
+    {
+      "name": "data_env_update",
+      "summary": "Replace an existing stored project variable."
+    },
+    {
+      "name": "data_env_delete",
+      "summary": "Delete the specifically requested stored project variable."
+    },
+    {
+      "name": "data_plan",
+      "summary": "Read the actual account plan and usage; unreadable counters remain unknown. Project meters remain under usage.projects[]."
+    }
+  ],
+  "pricing": {
+    "currency": "USD",
+    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "free": {
+      "priceMonthly": 0,
+      "limits": {
+        "projects": 3,
+        "tables_per_project": 10,
+        "records_per_account": 250,
+        "files_per_account": 100,
+        "file_bytes": 1000000,
+        "database_bytes_per_project": 500000000,
+        "file_storage_bytes": 50000000,
+        "egress_monthly_bytes": 5000000000,
+        "app_users_monthly": 1000,
+        "realtime_connections": 200,
+        "pause_after_inactive_days": 0
+      },
+      "availability": "Catalog Free quotas; server activation, actual account eligibility and route-specific limits determine access."
+    },
+    "paid": [
+      {
+        "key": "backend-pro",
+        "tier": "Pro",
+        "priceMonthly": 15,
+        "priceYearly": 150,
+        "catalogOffered": false,
+        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
+        "usage": "Private projects, typed tables, records, files and project-scoped API keys. Export and restore your own project snapshots. Existing project, record and file limits still apply. Keep your own exported copies; scheduled off-server backups are not included."
+      },
+      {
+        "key": "backend-team",
+        "tier": "Team",
+        "priceMonthly": 149,
+        "priceYearly": 1490,
+        "catalogOffered": false,
+        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
+        "usage": "Currently the same workspace features and limits as Data Pro. This plan does not add team membership, invitations or organization administration. Keep your own exported project snapshots; scheduled off-server backups are not included."
+      }
+    ],
+    "allIn": {
+      "key": "xyvenra-all-in",
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includedPlan": "backend-pro",
+      "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
+    },
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+  },
+  "iconPath": "assets/logo.png",
+  "keywords": [
+    "Xyvenra",
+    "data",
+    "MCP",
+    "Cursor",
+    "Claude Code",
+    "structured data",
+    "Ouroboros"
+  ],
+  "homepageUrl": "https://xyvenra.com",
+  "supportUrl": "https://xyvenra.com/docs/data",
+  "requirements": [
+    "Node.js 20 or newer",
+    "Compatible MCP host",
+    "Your own Xyvenra platform API key in protected host settings"
+  ],
+  "sourceFiles": [
+    "src/tools.ts"
+  ],
+  "reviewNotes": [
+    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
+    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
+  ],
+  "toolCount": 21,
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+}

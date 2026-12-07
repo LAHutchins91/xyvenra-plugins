@@ -2,7 +2,7 @@
 
 ![Xyvenra Cloud](assets/logo.png)
 
-Deploy and manage **Xyvenra Cloud** static sites from Cursor, Claude Code or any MCP client. It works like the Vercel and Netlify plugins, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1.
+Deploy and manage **Xyvenra Cloud** static sites from Cursor, Claude Code or any MCP client. It works like the Vercel and Netlify plugins, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1; npm publication pending.
 
 The package contains:
 
@@ -10,11 +10,31 @@ The package contains:
 - Cursor plugin packaging: `.cursor-plugin/plugin.json`, `mcp.json` and `skills/`.
 - Claude Code plugin packaging: `.claude-plugin/plugin.json` and `.mcp.json`.
 
+## Marketplace and npm installation
+
+The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHutchins91/xyvenra-plugins). In Claude Code, add it with:
+
+```text
+/plugin marketplace add LAHutchins91/xyvenra-plugins
+```
+
+Then select **Xyvenra Cloud** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
+
+After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+
+```sh
+npx -y @xyvenra/cloud-mcp
+```
+
+The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+
 ## Tools
+
+Version 0.1.1 exposes **10 tools**; npm publication is pending.
 
 | Tool | Kind | What it does | Xyvenra route |
 |---|---|---|---|
-| `cloud_plan` | read | Read the account plan and quota; unreadable meters are null with display "not available". | `GET /api/platform/v1/plan?product=cloud` |
+| `cloud_plan` | read | Read the account plan and measured quota; unknown meters remain null and display "not available", while real zeroes stay zero. | `GET /api/platform/v1/plan?product=cloud` |
 | `cloud_status` | read | Cloud snapshot: every site with `published` and `updated_at` (use it to confirm a deploy), the capability summary, and Free tier info. | `GET /api/platform/v1/status` |
 | `cloud_list_sites` | read | Lists your sites with ids, slugs and public URLs. | `GET /api/platform/v1/projects?product=cloud` |
 | `cloud_get_site` | read | Reads one site, including its published HTML (`includeHtml: false` to skip it). | `POST /api/mcp` → `project` (`get`) |
@@ -121,11 +141,11 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/cloud`. 
 
 ## Free vs paid
 
-Prices come from the Xyvenra billing catalog. Your own model or Expo provider bills you directly. Installing this plugin never starts a purchase, and the plugin itself is free (MIT).
+These are repository catalog plans, not a claim that paid checkout or every feature is open. Account eligibility and separate rollout gates still apply. Connecting the plugin never starts a purchase.
 
-| Plan | Price | What you get |
-|---|---|---|
-| **Free** | $0, no card | 3 static sites; 100 GB bandwidth a month; 100 deploys a day; 4 MB deploy ZIP; 5 saved versions per site; 1 custom domain per site |
-| **Pro** | $12/month or $120/year | catalog price; checkout opens separately |
+| Plan | Monthly | Yearly | Product plan details |
+| --- | ---: | ---: | --- |
+| Free | $0 | $0 | 3 static sites; 100 GB monthly bandwidth; 100 deploys/day; 4 MB ZIP allowance; 5 saved versions/site; 1 custom domain/site; 0 build minutes. |
+| Pro (catalog; gated) | $12 | $120 | Static HTML and ZIP publishing, saved versions, preview links and deployment keys. Domains require verified ownership and working DNS; upload/resource limits apply; no server hosting. |
 
-Xyvenra All-in (all five products, starter plan of each): $29/month or $290/year, catalog price. Details: https://xyvenra.com/#pricing
+The MCP plugin publishes one self-contained HTML page up to 184,320 bytes (180 KiB). ZIP upload, domains, history and rollback use other supported product interfaces; the product allowances do not add those tools to this plugin. Cloud is static and has no server functions.
