@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "name": "Xyvenra Code by Ouroboros",
+  "slug": "xyvenra-code",
+  "version": "0.1.1",
+  "publisher": "Ouroboros Apps LLC",
+  "listingStatus": "draft_not_published",
+  "tagline": "Connect your assistant to Code workspace information and secure account settings.",
+  "description": "Xyvenra Code by Ouroboros connects a compatible MCP assistant to your Xyvenra Code account. Check workspace availability, manage stored environment-variable settings, and read next-step guidance without leaving your assistant. The plugin keeps every request scoped to Code and your authenticated account. Secret values stay hidden in tool responses; use the signed-in environment editor when you need to view a stored value.\n\nYour Code source and projects remain in the browser workspace. This package does not inspect local files, edit source, launch terminals, run background agents, or call an AI model. Xyvenra Code itself uses your own provider account or key, and your provider bills you directly. Product subscription prices do not include model tokens.\n\nConnect using your own platform API key stored in your host’s protected settings. Node.js 20 or newer is required. The package supports stdio and optional loopback HTTP. Reads and writes are separate, and failed writes are never retried automatically.\n\nThe code_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
+  "tools": [
+    {
+      "name": "code_workspace_info",
+      "summary": "Read the account-scoped browser-workspace availability note."
+    },
+    {
+      "name": "code_env_list",
+      "summary": "List stored variable metadata without revealing secrets."
+    },
+    {
+      "name": "code_env_set",
+      "summary": "Create or replace one scoped stored variable."
+    },
+    {
+      "name": "code_env_update",
+      "summary": "Replace an existing scoped stored variable."
+    },
+    {
+      "name": "code_env_delete",
+      "summary": "Delete the specifically requested stored variable."
+    },
+    {
+      "name": "code_guidance_read",
+      "summary": "Read next-step guidance without accepting or executing it."
+    },
+    {
+      "name": "code_plan",
+      "summary": "Read the actual account plan and usage; unreadable counters remain unknown."
+    }
+  ],
+  "pricing": {
+    "currency": "USD",
+    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "free": {
+      "priceMonthly": 0,
+      "limits": {
+        "ai_requests_monthly": 200,
+        "ai_requests_per_minute": 10,
+        "saved_chats": 20,
+        "saved_chat_bytes": 1000000,
+        "account_copies": 5
+      },
+      "availability": "Catalog Free quotas; server activation and actual account eligibility determine access. No provider usage is included."
+    },
+    "paid": [
+      {
+        "key": "forge-entry",
+        "tier": "Plus",
+        "priceMonthly": 5,
+        "priceYearly": 50,
+        "trialDays": 14,
+        "catalogOffered": true,
+        "availability": "Published catalog offer; checkout must be enabled.",
+        "usage": "The signed-in Xyvenra Code Plus workspace: chat, reviewable single-file and small multi-file edits, and bounded Agent. You bring your own provider account or key; that provider bills you directly. No included model tokens or usage pool. Includes a 14-day trial. Cloud chat sync is currently enforced at 20 chats and 1 MB per account. A published cap of 1,000 Code proxy requests per month applies once checkout is enabled."
+      },
+      {
+        "key": "forge-advanced",
+        "tier": "Premium",
+        "priceMonthly": 19,
+        "priceYearly": 190,
+        "trialDays": 14,
+        "catalogOffered": true,
+        "availability": "Published catalog offer; checkout must be enabled.",
+        "usage": "Everything in Plus. Same bring-your-own-key Code workspace, with no included model tokens or usage pool, and a 14-day trial. Cloud chat sync is currently enforced at 20 chats and 1 MB per account. A published cap of 1,000 Code proxy requests per month applies once checkout is enabled."
+      }
+    ],
+    "allIn": {
+      "key": "xyvenra-all-in",
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includedPlan": "forge-entry",
+      "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
+    },
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+  },
+  "iconPath": "assets/logo.png",
+  "keywords": [
+    "Xyvenra",
+    "code",
+    "MCP",
+    "Cursor",
+    "Claude Code",
+    "developer tools",
+    "Ouroboros"
+  ],
+  "homepageUrl": "https://xyvenra.com",
+  "supportUrl": "https://xyvenra.com/docs/code",
+  "requirements": [
+    "Node.js 20 or newer",
+    "Compatible MCP host",
+    "Your own Xyvenra platform API key in protected host settings"
+  ],
+  "sourceFiles": [
+    "src/tools.ts"
+  ],
+  "reviewNotes": [
+    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
+    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
+  ],
+  "toolCount": 7,
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+}

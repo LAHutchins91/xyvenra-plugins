@@ -4,6 +4,24 @@ Create, list, read, save and export saved Studio projects; manage their stored e
 
 Version 0.1.1 · Ouroboros Apps LLC · https://xyvenra.com
 
+## Marketplace and npm installation
+
+The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHutchins91/xyvenra-plugins). In Claude Code, add it with:
+
+```text
+/plugin marketplace add LAHutchins91/xyvenra-plugins
+```
+
+Then select **Xyvenra Studio** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
+
+After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+
+```sh
+npx -y @xyvenra/studio-mcp
+```
+
+The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+
 ## Install and connect
 
 The committed `dist/server.mjs` includes its dependencies. Node.js 20 or newer is required; npm installation is needed only to develop or rebuild it. No install hook executes and no paid account upgrade is started by this package.
@@ -20,9 +38,10 @@ node dist/server.mjs
 
 ## Tools
 
-- `studio_plan` (read-only account entitlement and measured usage)
+Version 0.1.1 exposes **11 tools**; npm publication is pending.
 
 - `studio_list_projects`
+- `studio_plan` — read the actual account plan and measured usage; unknown counters remain null, and real zeroes stay zero.
 - `studio_create_project`
 - `studio_get_project`
 - `studio_save_project`
@@ -39,9 +58,9 @@ The platform enforces ownership. Tools fix the product and reject unexpected arg
 
 Environment `set` creates or replaces a stored value; `update` requires it to exist, and `delete` removes the exact named value. Secret values are never returned by these tools. No reveal option is exposed; use the signed-in env editor to view ordinary stored secrets. Token-shaped values remain scrubbed. Public values may be returned. Stored settings do not create a server runtime. Guidance only reads state; it never accepts a path or starts work in another product.
 
-The service applies account and rate limits. Free-plan refusals are returned as errors with no-retry guidance. A network failure is not proof a write failed: read back before retrying. No automatic write retries occur. The existing platform create route's Free-plan enforcement is under separate backend review; the plugin does not claim to add that enforcement itself.
+The service applies account and rate limits. Free-plan refusals are returned as errors with no-retry guidance. A network failure is not proof a write failed: read back before retrying. No automatic write retries occur. Product creation is subject to the platform’s Free-plan controls. The plugin does not bypass those limits; do not retry a refusal.
 
-`studio_plan` calls `GET /api/platform/v1/plan?product=studio` with no caller overrides. It requires the reviewed account-plan endpoint to be installed. Unknown usage remains null; paid null Free limits do not promise unlimited service. A plan read never upgrades an account or consumes product quota. If the endpoint is not installed, report that failure rather than inferring an entitlement from status or pricing.
+`studio_plan` calls `GET /api/platform/v1/plan?product=studio` with no caller overrides. It requires the matching Xyvenra platform release to be deployed. If the endpoint is unavailable, report the exact error; never infer an entitlement from status or pricing. Unknown usage remains null; paid null Free limits do not promise unlimited service. A plan read never upgrades an account or consumes product quota.
 
 ## Optional local Streamable HTTP
 
@@ -59,9 +78,9 @@ npm run build
 npm test
 ```
 
-Tests use synthetic keys and OS-assigned free loopback ports, skipping the shared-service reserved-port list used by Cloud/Data tests, and run sequentially. They cover product scoping, auth forwarding, secret masking, replacement validation, conflicts, Free-plan errors, the actual stdio bundle, Streamable HTTP and bundle freshness. They do not prove live ownership/database behavior, paid flows, a valid production ZIP's contents, or marketplace acceptance. The optional public discovery test is skipped unless `XYVENRA_LIVE_DISCOVERY=1`; it sends no key and must not be enabled for offline-only verification.
+Tests use synthetic keys and disposable local HTTP fixtures on operating-system-assigned loopback ports, rejecting shared-service ports before use and running sequentially. They cover product scoping, auth forwarding, secret masking, replacement validation, conflicts, Free-plan errors, the actual stdio bundle, Streamable HTTP and bundle freshness. They do not prove live ownership/database behavior, paid flows, a valid production ZIP's contents, or marketplace acceptance. The optional public discovery test is skipped unless `XYVENRA_LIVE_DISCOVERY=1`; it sends no key and must not be enabled for offline-only verification.
 
-Shared `src/client.ts` and `src/runtime.ts` are byte-identical to the other Xyvenra plugins. The bundle is rebuilt from these sources.
+The shared client and runtime are common across the five product packages and are rebuilt into this version’s bundle.
 
 ## References
 
@@ -87,19 +106,20 @@ Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` f
 /plugin install xyvenra-studio --marketplace LAHutchins91/xyvenra-plugins
 ```
 
-
 ## Hosted remote connection
 
 The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/studio`. Add this URL to a compatible MCP client and follow its Xyvenra sign-in flow. The local HTTP settings above configure only the local package. The existing MCPB/stdio installation remains available.
 
 ## Free vs paid
 
-Prices come from the Xyvenra billing catalog. Your own model or Expo provider bills you directly. Installing this plugin never starts a purchase, and the plugin itself is free (MIT).
+These are repository catalog plans, not a claim that paid checkout or every feature is open. Account eligibility and separate rollout gates still apply. Connecting the plugin never starts a purchase.
 
-| Plan | Price | What you get |
-|---|---|---|
-| **Free** | $0, no card | 20 app generations a month with your own provider key; 6 generations a minute; 10 saved projects; 500 KB per project |
-| **Standard** | $9/month or $90/year | catalog price; checkout opens separately |
-| **Pro** | $49/month or $490/year | catalog price; checkout opens separately |
+| Plan | Monthly | Yearly | Product plan details |
+| --- | ---: | ---: | --- |
+| Free | $0 | $0 | 20 BYOK generations/month; 6/minute; 10 saved projects; 500,000 bytes/project. |
+| Standard (catalog; gated) | $9 | $90 | 100 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), saved projects, source ZIP export and publishing to a Cloud site. Custom domains require verified ownership and working DNS. Context capacity depends on your provider and model. |
+| Pro (catalog; gated) | $49 | $490 | 750 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), with the same editing and publishing features as Standard. Context capacity depends on your provider and model. |
 
-Xyvenra All-in (all five products, starter plan of each): $29/month or $290/year, catalog price. Details: https://xyvenra.com/#pricing
+Paid product checkout and activation remain gated. This MCP plugin manages saved projects; your provider supplies the model and bills you directly.
+
+The catalog All-in bundle is $29/month or $290/year and includes Code Plus, Cloud Pro, Data Pro, Mobile Starter and Studio Standard. Separate bundle and product checkout gates still apply.

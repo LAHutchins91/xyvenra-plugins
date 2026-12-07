@@ -2,7 +2,7 @@
 
 ![Xyvenra Data](assets/logo.png)
 
-Work with **Xyvenra Data** projects, tables, records and files from Cursor, Claude Code or any MCP client. It works like the Supabase plugin, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1.
+Work with **Xyvenra Data** projects, tables, records and files from Cursor, Claude Code or any MCP client. It works like the Supabase plugin, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1; npm publication pending.
 
 The package contains:
 
@@ -10,11 +10,31 @@ The package contains:
 - Cursor plugin packaging: `.cursor-plugin/plugin.json`, `mcp.json` and `skills/`.
 - Claude Code plugin packaging: `.claude-plugin/plugin.json` and `.mcp.json`.
 
+## Marketplace and npm installation
+
+The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHutchins91/xyvenra-plugins). In Claude Code, add it with:
+
+```text
+/plugin marketplace add LAHutchins91/xyvenra-plugins
+```
+
+Then select **Xyvenra Data** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
+
+After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+
+```sh
+npx -y @xyvenra/data-mcp
+```
+
+The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+
 ## Tools
+
+Version 0.1.1 exposes **21 tools**; npm publication is pending.
 
 | Tool | Kind | What it does | Xyvenra route |
 |---|---|---|---|
-| `data_plan` | read | Read the account plan and quota; unreadable meters are null with display "not available". Per-project meters remain under usage.projects[]. | `GET /api/platform/v1/plan?product=data` |
+| `data_plan` | read | Read the account plan and measured quota; unknown meters remain null and display "not available", while real zeroes stay zero. Per-project meters remain under usage.projects[]. | `GET /api/platform/v1/plan?product=data` |
 | `data_list_projects` | read | Lists your Data projects. | `GET /api/platform/v1/projects?product=data` |
 | `data_create_project` | write | Creates a project. Free plan refusals are flagged and never retried. | `POST /api/platform/v1/projects` |
 | `data_list_tables` | read | Lists tables with their column specs. | `POST /api/platform/v1/database` (`list_tables`) |
@@ -132,12 +152,12 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/data`. A
 
 ## Free vs paid
 
-Prices come from the Xyvenra billing catalog. Your own model or Expo provider bills you directly. Installing this plugin never starts a purchase, and the plugin itself is free (MIT).
+These are repository catalog plans, not a claim that paid checkout or every feature is open. Account eligibility and separate rollout gates still apply. Connecting the plugin never starts a purchase.
 
-| Plan | Price | What you get |
-|---|---|---|
-| **Free** | $0, no card | 3 projects; 10 tables per project; 500 MB database per project; 1 GB file storage; 5 GB egress a month; 50,000 app users a month; 200 realtime connections |
-| **Pro** | $15/month or $150/year | catalog price; checkout opens separately |
-| **Team** | $149/month or $1,490/year | catalog price; checkout opens separately |
+| Plan | Monthly | Yearly | Product plan details |
+| --- | ---: | ---: | --- |
+| Free | $0 | $0 | 3 projects; 10 tables/project; 250 records/account; 500 MB database/project; 100 files/account, 1 MB/file and 50 MB/account; 5 GB monthly egress; 1000 monthly app users; 200 realtime connections; no inactivity pause. |
+| Pro (catalog; gated) | $15 | $150 | Private projects, typed tables, records, files and project-scoped API keys; export/restore your own snapshots. Existing project, record and file limits apply. Keep your own exports; off-server backups are not included. |
+| Team (catalog; gated) | $149 | $1490 | Currently the same workspace features and limits as Data Pro. No team membership, invitations or organization administration. Keep your own exports; off-server backups are not included. |
 
-Xyvenra All-in (all five products, starter plan of each): $29/month or $290/year, catalog price. Details: https://xyvenra.com/#pricing
+These are product catalog limits; availability remains separately gated. This plugin’s platform-key file route is capped at 1 MB/file, 100 files and 50 MB/account. The plugin does not offer raw SQL, app-user administration, project-key management, restore, or realtime subscriptions.
