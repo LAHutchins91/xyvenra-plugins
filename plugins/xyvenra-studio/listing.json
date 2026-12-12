@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "name": "Xyvenra Studio by Ouroboros",
   "slug": "xyvenra-studio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "Ouroboros Apps LLC",
-  "listingStatus": "draft_not_published",
+  "listingStatus": "published_github_release_and_mcp_registry_other_directories_pending",
   "tagline": "Review, manage and export saved Studio app source from your assistant.",
   "description": "Xyvenra Studio by Ouroboros connects a compatible MCP assistant to saved Studio browser apps on your Xyvenra account. Find projects, create a saved starter, read existing HTML and source files, save a deliberate replacement, or export the project ZIP. Stored environment-variable settings and next-step guidance are available through separate tools, with requests scoped to Studio and the authenticated owner.\n\nRead the current project before changing it. Studio saves can replace the full source map and do not currently provide a revision precondition, so coordinate concurrent edits carefully. Secret values remain hidden in tool responses. ZIP export returns bytes without writing local files or publishing a site.\n\nThe package does not generate an app with AI, call a model, deploy a website, or purchase an upgrade. Studio generation allowances belong to the product; you provide your own model key and the provider bills you directly. Use Node.js 20 or newer with a protected platform API key, over stdio or optional loopback HTTP.\n\nThe studio_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
   "tools": [
@@ -55,7 +55,7 @@
   ],
   "pricing": {
     "currency": "USD",
-    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "pluginPackage": "No separate plugin fee. The plugin is free and MIT licensed. Product plans are separate; the price shown is the total, no tax added.",
     "free": {
       "priceMonthly": 0,
       "limits": {
@@ -64,7 +64,7 @@
         "saved_projects": 10,
         "project_bytes": 500000
       },
-      "availability": "Catalog Free quotas; server activation and actual account eligibility determine access. No provider usage is included."
+      "availability": "Free plan, no card. Account eligibility and route-specific limits apply."
     },
     "paid": [
       {
@@ -73,9 +73,9 @@
         "priceMonthly": 9,
         "priceYearly": 90,
         "trialDays": 0,
-        "catalogOffered": false,
-        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
-        "usage": "100 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), saved projects, source ZIP export and publishing to a Cloud site. Custom domains require verified ownership and working DNS. Context capacity depends on your provider and model."
+        "catalogOffered": true,
+        "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
+        "usage": "100 generations a month with your own provider key, 50 saved projects, source ZIP, publish to a Cloud site."
       },
       {
         "key": "app-builder-pro",
@@ -83,9 +83,9 @@
         "priceMonthly": 49,
         "priceYearly": 490,
         "trialDays": 0,
-        "catalogOffered": false,
-        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
-        "usage": "750 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), with the same editing and publishing features as Standard. Context capacity depends on your provider and model."
+        "catalogOffered": true,
+        "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
+        "usage": "750 generations a month with your own provider key, 250 saved projects, same features as Standard."
       }
     ],
     "allIn": {
@@ -95,7 +95,21 @@
       "includedPlan": "app-builder-standard",
       "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
     },
-    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects.",
+    "checkedOn": "2026-12-12",
+    "source": "https://xyvenra.com/#pricing",
+    "allInBundle": {
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includes": [
+        "Code Plus",
+        "Cloud Pro",
+        "Data Pro",
+        "Mobile Starter",
+        "Studio Standard"
+      ],
+      "note": "About 37% less than $46/month bought separately. Top plans are not included."
+    }
   },
   "iconPath": "assets/logo.png",
   "keywords": [
@@ -118,10 +132,15 @@
     "src/tools.ts"
   ],
   "reviewNotes": [
-    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
-    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Listing metadata for source package 0.1.2. Pricing and plan copy checked against the live xyvenra.com pricing page on December 12, 2026.",
+    "Directory approvals are not claimed here; see the status table in the handoff.",
     "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
   ],
   "toolCount": 11,
-  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing",
+  "hostedRemote": {
+    "url": "https://xyvenra.com/mcp/studio",
+    "transport": "streamable-http",
+    "auth": "OAuth 2.1 (PKCE), or a platform API key for the local package"
+  }
 }

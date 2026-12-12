@@ -2,7 +2,7 @@
 
 Create, list, read, replace and export saved Mobile Expo starter drafts; manage their stored environment variables.
 
-Version 0.1.1 · Ouroboros Apps LLC · https://xyvenra.com
+Version 0.1.2 · Ouroboros Apps LLC · https://xyvenra.com
 
 ## Marketplace and npm installation
 
@@ -14,13 +14,13 @@ The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHu
 
 Then select **Xyvenra Mobile** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
 
-After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+Once the npm package is published (not yet; use the GitHub Release install below meanwhile), an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
 
 ```sh
 npx -y @xyvenra/mobile-mcp
 ```
 
-The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+The command starts a stdio server and waits for the MCP host. No key should be placed in the command or chat.
 
 ## Install and connect
 
@@ -38,7 +38,7 @@ node dist/server.mjs
 
 ## Tools
 
-Version 0.1.1 exposes **11 tools**; npm publication is pending.
+Version 0.1.2 exposes **11 tools**.
 
 - `mobile_list_projects`
 - `mobile_plan` — read the actual account plan and measured usage; unknown counters remain null, and real zeroes stay zero.
@@ -94,7 +94,7 @@ The shared client and runtime are common across the five product packages and ar
 Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
 
 ```
-npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-mobile-mcp-0.1.1.tgz
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-mobile-mcp-0.1.2.tgz
 ```
 
 Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
@@ -112,14 +112,18 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/mobile`.
 
 ## Free vs paid
 
-These are repository catalog plans, not a claim that paid checkout or every feature is open. Account eligibility and separate rollout gates still apply. Connecting the plugin never starts a purchase.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
 
-| Plan | Monthly | Yearly | Product plan details |
+| Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 10 saved projects; 100 starter ZIP exports/month; 0 Xyvenra build credits. Use your own Expo account for builds. |
-| Starter (catalog; gated) | $5 | $50 | Strictly bring-your-own-Expo: the customer connects their own Expo token and GitHub workflow, and Expo bills the customer directly. $0 bundled Expo build credits, $0 build concurrencies, and $0 EAS Update MAUs. No Xyvenra EAS overage billing. |
-| Production (catalog; gated) | $19 | $190 | Strictly bring-your-own-Expo: starter exports, release tracking and workflow guidance in customer-owned Expo and GitHub accounts, and Expo bills the customer directly. $0 bundled Expo build credits, $0 build concurrencies, and $0 EAS Update MAUs. No Xyvenra EAS overage billing. Currently the same workspace features as Mobile Starter. |
+| Free | $0 | $0 | 10 saved app projects; a catalog allowance of 100 starter ZIP exports a month; Apple privacy check, icon and splash setup, deep link stubs; build status tracker. Builds use your own build service account. |
+| Starter | $5 | $50 | 50 saved projects and a 10 MB allowance. Bring your own build service: the provider bills you directly; no bundled build credits. |
+| Production | $19 | $190 | 250 saved projects and a 50 MB allowance. Same bring-your-own build service model. |
 
-Paid product checkout and activation remain gated. Expo bills the customer directly; this plugin provides no bundled Expo build credits and does not submit to app stores.
+This plugin creates, reads, saves and exports starter drafts. It does not start native builds or submit to app stores.
 
-The catalog All-in bundle is $29/month or $290/year and includes Code Plus, Cloud Pro, Data Pro, Mobile Starter and Studio Standard. Separate bundle and product checkout gates still apply.
+Mobile Starter is $5 a month. See https://xyvenra.com/compare for comparisons.
+
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 37% less than the $46/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+
+The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

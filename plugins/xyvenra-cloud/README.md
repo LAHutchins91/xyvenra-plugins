@@ -2,7 +2,7 @@
 
 ![Xyvenra Cloud](assets/logo.png)
 
-Deploy and manage **Xyvenra Cloud** static sites from Cursor, Claude Code or any MCP client. It works like the Vercel and Netlify plugins, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1; npm publication pending.
+Deploy and manage **Xyvenra Cloud** static sites from Cursor, Claude Code or any MCP client. It works like the Vercel and Netlify plugins, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.2.
 
 The package contains:
 
@@ -20,17 +20,17 @@ The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHu
 
 Then select **Xyvenra Cloud** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
 
-After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+Once the npm package is published (not yet; use the GitHub Release install below meanwhile), an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
 
 ```sh
 npx -y @xyvenra/cloud-mcp
 ```
 
-The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+The command starts a stdio server and waits for the MCP host. No key should be placed in the command or chat.
 
 ## Tools
 
-Version 0.1.1 exposes **10 tools**; npm publication is pending.
+Version 0.1.2 exposes **10 tools**.
 
 | Tool | Kind | What it does | Xyvenra route |
 |---|---|---|---|
@@ -115,7 +115,7 @@ These Xyvenra features exist, but their routes don't accept a platform API key. 
 - Deployment history and runtime logs: `/api/cloud/sites/{id}/deployments` and `/logs` need browser sign-in. Deploy status comes from the deploy response plus `cloud_status`.
 - ZIP uploads and CI preview links: `/api/cloud/v1/{siteId}` needs a site-scoped `xyv_cloud_` deploy key, not a platform key.
 - Previews, branch previews, revisions and rollback, protection, forms, analytics, cron jobs, runtime, GitHub import, and site rename or delete: browser sign-in only.
-- Server runtime: Cloud is static, so there are no functions.
+- Server code and scheduled jobs (Cloud Pro): managed from the Server code panel in the Xyvenra app. This plugin deploys static HTML only.
 
 ## Skills
 
@@ -130,7 +130,7 @@ MIT © 2026 Ouroboros Apps LLC
 Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
 
 ```
-npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz
 ```
 
 Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
@@ -141,11 +141,17 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/cloud`. 
 
 ## Free vs paid
 
-These are repository catalog plans, not a claim that paid checkout or every feature is open. Account eligibility and separate rollout gates still apply. Connecting the plugin never starts a purchase.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
 
-| Plan | Monthly | Yearly | Product plan details |
+| Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 3 static sites; 100 GB monthly bandwidth; 100 deploys/day; 4 MB ZIP allowance; 5 saved versions/site; 1 custom domain/site; 0 build minutes. |
-| Pro (catalog; gated) | $12 | $120 | Static HTML and ZIP publishing, saved versions, preview links and deployment keys. Domains require verified ownership and working DNS; upload/resource limits apply; no server hosting. |
+| Free | $0 | $0 | 3 static sites with free HTTPS; 100 deploys a day; 4 MB ZIP; 5 saved versions per site; 1 custom domain per site; forms and sitemaps built in; commercial use allowed. Bandwidth is not metered yet. |
+| Pro | $12 | $120 | Up to 100 static sites, plus server code (Node.js), scheduled jobs and site logs. Custom domains need verified ownership and working DNS. |
 
-The MCP plugin publishes one self-contained HTML page up to 184,320 bytes (180 KiB). ZIP upload, domains, history and rollback use other supported product interfaces; the product allowances do not add those tools to this plugin. Cloud is static and has no server functions.
+The MCP plugin publishes one self-contained HTML page up to 184,320 bytes (180 KiB). ZIP upload, custom domains, server code, scheduled jobs, logs, history and rollback live in the Xyvenra app; the plan allowances do not add those tools to this plugin.
+
+Cloud Pro is $12 a month. See https://xyvenra.com/compare for how Xyvenra lines up against other hosts.
+
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 37% less than the $46/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+
+The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

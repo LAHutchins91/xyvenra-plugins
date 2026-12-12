@@ -8,13 +8,13 @@
     "source": "github",
     "subfolder": "plugins/xyvenra-cloud"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-0.1.1.mcpb",
-      "fileSha256": "5b4025ef8f19054c26bf2f61b9b3d6d321659e47c859204a7fcac22125adc2fc",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-0.1.2.mcpb",
+      "fileSha256": "7573510f957fe523037b911a944a703a1b98e363fb0bf8f4d830cc6db6f7e4a1",
       "transport": {
         "type": "stdio"
       },

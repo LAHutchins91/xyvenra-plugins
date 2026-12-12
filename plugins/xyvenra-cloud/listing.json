@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "name": "Xyvenra Cloud by Ouroboros",
   "slug": "xyvenra-cloud",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "Ouroboros Apps LLC",
-  "listingStatus": "draft_not_published",
+  "listingStatus": "published_github_release_and_mcp_registry_other_directories_pending",
   "tagline": "Publish static sites and manage Cloud settings from your assistant.",
   "description": "Xyvenra Cloud by Ouroboros connects your MCP assistant to the static sites in your Xyvenra account. List sites, inspect published pages, create a site, and publish one self-contained HTML page from supplied content, a local file, or a saved Studio project. Deployments replace the live page, so review the destination and content before publishing. Read account status afterward to check the result.\n\nManage site environment variables with values hidden in tool responses. Public variables can appear in the published page; secret variables stay out of it. The plugin does not provide server functions, domain management, deployment history, ZIP deployment, or rollback. Those product workflows require their own supported interfaces.\n\nUse your own platform API key in protected host settings and Node.js 20 or newer. Stdio and optional loopback HTTP are supported. The package makes no model calls and never retries failed writes automatically. Product prices and quotas are separate from the plugin, and account eligibility determines available operations.\n\nThe cloud_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
   "tools": [
@@ -51,19 +51,19 @@
   ],
   "pricing": {
     "currency": "USD",
-    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "pluginPackage": "No separate plugin fee. The plugin is free and MIT licensed. Product plans are separate; the price shown is the total, no tax added.",
     "free": {
       "priceMonthly": 0,
       "limits": {
         "sites": 3,
-        "bandwidth_monthly_bytes": 100000000000,
         "deploys_daily": 100,
         "deploy_zip_bytes": 4000000,
         "saved_versions_per_site": 5,
         "custom_domains_per_site": 1,
         "build_minutes_monthly": 0
       },
-      "availability": "Catalog Free quotas; server activation, actual account eligibility and route-specific limits determine access."
+      "availability": "Free plan, no card. Account eligibility and route-specific limits apply.",
+      "bandwidthNote": "Bandwidth is not metered yet."
     },
     "paid": [
       {
@@ -71,9 +71,9 @@
         "tier": "Pro",
         "priceMonthly": 12,
         "priceYearly": 120,
-        "catalogOffered": false,
-        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
-        "usage": "Static HTML and ZIP publishing, saved versions, preview links and deployment keys. Custom domains require verified ownership and working DNS. Upload and resource limits still apply; this plan does not include server hosting."
+        "catalogOffered": true,
+        "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
+        "usage": "Up to 100 static sites, server code (Node.js), scheduled jobs and site logs. Custom domains need verified ownership and working DNS."
       }
     ],
     "allIn": {
@@ -83,7 +83,21 @@
       "includedPlan": "deploy-pro",
       "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
     },
-    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects.",
+    "checkedOn": "2026-12-12",
+    "source": "https://xyvenra.com/#pricing",
+    "allInBundle": {
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includes": [
+        "Code Plus",
+        "Cloud Pro",
+        "Data Pro",
+        "Mobile Starter",
+        "Studio Standard"
+      ],
+      "note": "About 37% less than $46/month bought separately. Top plans are not included."
+    }
   },
   "iconPath": "assets/logo.png",
   "keywords": [
@@ -106,10 +120,15 @@
     "src/tools.ts"
   ],
   "reviewNotes": [
-    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
-    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Listing metadata for source package 0.1.2. Pricing and plan copy checked against the live xyvenra.com pricing page on December 12, 2026.",
+    "Directory approvals are not claimed here; see the status table in the handoff.",
     "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
   ],
   "toolCount": 10,
-  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing",
+  "hostedRemote": {
+    "url": "https://xyvenra.com/mcp/cloud",
+    "transport": "streamable-http",
+    "auth": "OAuth 2.1 (PKCE), or a platform API key for the local package"
+  }
 }

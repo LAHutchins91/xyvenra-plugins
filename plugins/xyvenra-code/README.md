@@ -2,7 +2,7 @@
 
 Read Code workspace availability and manage owner-scoped stored environment variables and guidance state.
 
-Version 0.1.1 · Ouroboros Apps LLC · https://xyvenra.com
+Version 0.1.2 · Ouroboros Apps LLC · https://xyvenra.com
 
 ## Marketplace and npm installation
 
@@ -14,13 +14,13 @@ The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHu
 
 Then select **Xyvenra Code** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
 
-After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+Once the npm package is published (not yet; use the GitHub Release install below meanwhile), an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
 
 ```sh
 npx -y @xyvenra/code-mcp
 ```
 
-The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+The command starts a stdio server and waits for the MCP host. No key should be placed in the command or chat.
 
 ## Install and connect
 
@@ -38,7 +38,7 @@ node dist/server.mjs
 
 ## Tools
 
-Version 0.1.1 exposes **7 tools**; npm publication is pending.
+Version 0.1.2 exposes **7 tools**.
 
 - `code_workspace_info`
 - `code_plan` — read the actual account plan and measured usage; unknown counters remain null, and real zeroes stay zero.
@@ -90,7 +90,7 @@ The shared client and runtime are common across the five product packages and ar
 Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
 
 ```
-npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-code-mcp-0.1.1.tgz
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-code-mcp-0.1.2.tgz
 ```
 
 Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
@@ -108,16 +108,18 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/code`. A
 
 ## Free vs paid
 
-These are the repository catalog prices. Checkout and feature activation remain separately controlled. The plugin does not include model tokens or Expo credits, and does not start a purchase.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
 
-| Plan | Monthly | Yearly | Product allowance and scope |
+| Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 200 BYOK requests/month; 10/minute; 20 synced chats within 1,000,000 bytes; 5 account copies. |
-| Plus | $5 | $50 | BYOK workspace; 14-day trial; no included model tokens. The product's existing sync and proxy limits still apply. |
-| Premium | $19 | $190 | BYOK workspace; 14-day trial; no included model tokens. The product's existing sync and proxy limits still apply. |
+| Free | $0 | $0 | 200 AI requests a month with your own provider key (10 a minute); chat, edits and Agent with review before anything is written; local Git status, diff and commit; reviewed draft pull requests through the Xyvenra GitHub App; 20 saved chats. |
+| Plus | $5 | $50 | 14-day trial. Same bring-your-own-key workspace with a bigger allowance, up to 20 files and 80,000 characters per AI request, and a hosted terminal with background jobs. |
+| Premium | $19 | $190 | 14-day trial. Everything in Plus, with up to 50 files and 200,000 characters per AI request and up to 20 saved checkpoints kept in your account. |
 
-The table describes product plans, not extra plugin tools. Publishing, generation and native builds are not performed by this package. Check the signed-in product for current eligibility and limits.
+Your AI provider bills you directly; Xyvenra includes no model tokens and charges nothing for AI. This plugin reads workspace status and manages stored environment variables only. It does not edit files, run models or open terminals.
 
-The plan tools make fixed-product read-only checks. They do not claim a workspace, reserve quota, upgrade a plan or start a purchase. Null Free limits on a paid account do not mean unlimited service.
+Code Plus is $5 a month. See https://xyvenra.com/compare for comparisons.
 
-The catalog All-in bundle is $29/month or $290/year and includes Code Plus, Cloud Pro, Data Pro, Mobile Starter and Studio Standard. Separate bundle and product checkout gates still apply.
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 37% less than the $46/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+
+The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

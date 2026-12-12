@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "name": "Xyvenra Data by Ouroboros",
   "slug": "xyvenra-data",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "Ouroboros Apps LLC",
-  "listingStatus": "draft_not_published",
+  "listingStatus": "published_github_release_and_mcp_registry_other_directories_pending",
   "tagline": "Work with owned projects, structured records and private files from your assistant.",
   "description": "Xyvenra Data by Ouroboros connects a compatible MCP assistant to your account-owned projects, tables, records, and private files. Create projects and typed tables, query records through structured filters, inspect changes, and export a JSON snapshot. Record updates can check the revision you read before changing data, helping prevent accidental overwrites. Table deletion requires the exact table name as confirmation.\n\nUpload and download private files within the current route limits: one megabyte per file, one hundred files and fifty megabytes per account. A download can save a new local file without overwriting an existing one. Environment-variable tools return metadata while hiding values.\n\nThis package does not run raw SQL, manage app users, create project keys, restore backups, or subscribe to realtime events. It polls record changes instead. Connect with your own platform API key in protected host settings and Node.js 20 or newer. Stdio and optional loopback HTTP are supported. Failed writes are never retried automatically, and product allowances remain subject to account eligibility.\n\nThe data_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
   "tools": [
@@ -95,7 +95,7 @@
   ],
   "pricing": {
     "currency": "USD",
-    "pluginPackage": "No separate plugin fee. Product access and provider charges are separate.",
+    "pluginPackage": "No separate plugin fee. The plugin is free and MIT licensed. Product plans are separate; the price shown is the total, no tax added.",
     "free": {
       "priceMonthly": 0,
       "limits": {
@@ -111,7 +111,7 @@
         "realtime_connections": 200,
         "pause_after_inactive_days": 0
       },
-      "availability": "Catalog Free quotas; server activation, actual account eligibility and route-specific limits determine access."
+      "availability": "Free plan, no card. Account eligibility and route-specific limits apply."
     },
     "paid": [
       {
@@ -119,18 +119,18 @@
         "tier": "Pro",
         "priceMonthly": 15,
         "priceYearly": 150,
-        "catalogOffered": false,
-        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
-        "usage": "Private projects, typed tables, records, files and project-scoped API keys. Export and restore your own project snapshots. Existing project, record and file limits still apply. Keep your own exported copies; scheduled off-server backups are not included."
+        "catalogOffered": true,
+        "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
+        "usage": "25 projects, 100 tables each, 100,000 records, 2 GB of files, SQL editor (private Postgres per project). Nightly encrypted off-site backup and restore on every plan."
       },
       {
         "key": "backend-team",
         "tier": "Team",
         "priceMonthly": 149,
         "priceYearly": 1490,
-        "catalogOffered": false,
-        "availability": "Unpublished catalog target; separate paid-product and checkout gates apply.",
-        "usage": "Currently the same workspace features and limits as Data Pro. This plan does not add team membership, invitations or organization administration. Keep your own exported project snapshots; scheduled off-server backups are not included."
+        "catalogOffered": true,
+        "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
+        "usage": "100 projects, 250 tables each, 1,000,000 records, 10 GB of files, SQL editor, invite members (viewer and editor roles), audit log."
       }
     ],
     "allIn": {
@@ -140,7 +140,21 @@
       "includedPlan": "backend-pro",
       "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
     },
-    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects."
+    "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects.",
+    "checkedOn": "2026-12-12",
+    "source": "https://xyvenra.com/#pricing",
+    "allInBundle": {
+      "priceMonthly": 29,
+      "priceYearly": 290,
+      "includes": [
+        "Code Plus",
+        "Cloud Pro",
+        "Data Pro",
+        "Mobile Starter",
+        "Studio Standard"
+      ],
+      "note": "About 37% less than $46/month bought separately. Top plans are not included."
+    }
   },
   "iconPath": "assets/logo.png",
   "keywords": [
@@ -163,10 +177,15 @@
     "src/tools.ts"
   ],
   "reviewNotes": [
-    "Listing metadata for source package 0.1.1; npm publication remains pending until the scheduled hold ends. No marketplace submission or approval is claimed by this change.",
-    "Tool inventory and package version checked against public source package 0.1.1.",
+    "Listing metadata for source package 0.1.2. Pricing and plan copy checked against the live xyvenra.com pricing page on December 12, 2026.",
+    "Directory approvals are not claimed here; see the status table in the handoff.",
     "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
   ],
   "toolCount": 21,
-  "catalogReferenceUrl": "https://xyvenra.com/#pricing"
+  "catalogReferenceUrl": "https://xyvenra.com/#pricing",
+  "hostedRemote": {
+    "url": "https://xyvenra.com/mcp/data",
+    "transport": "streamable-http",
+    "auth": "OAuth 2.1 (PKCE), or a platform API key for the local package"
+  }
 }
