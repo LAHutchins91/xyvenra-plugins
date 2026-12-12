@@ -41,17 +41,17 @@ Add the product URL to a client that supports Streamable HTTP and follow its Xyv
 
 The local packages and their optional loopback HTTP adapters remain available below. Each registry descriptor retains its existing MCPB/stdio package alongside the remote endpoint.
 
-### Without npm: GitHub Releases (v0.1.1)
+### Without npm: GitHub Releases (v0.1.2)
 
-Every plugin is attached to the [v0.1.1 release](https://github.com/LAHutchins91/xyvenra-plugins/releases/tag/v0.1.1) as an npm-style tarball and as an MCPB bundle. Full SHA-256 values are in `SHA256SUMS.txt` on the release. Node.js 20 or newer is required.
+Every plugin is attached to the [v0.1.2 release](https://github.com/LAHutchins91/xyvenra-plugins/releases/tag/v0.1.2) as an npm-style tarball and as an MCPB bundle. Full SHA-256 values are in `SHA256SUMS.txt` on the release. Node.js 20 or newer is required.
 
 | Plugin | Tarball | MCPB bundle | SHA-256 (tgz / mcpb) |
 |---|---|---|---|
-| Xyvenra Cloud | [`xyvenra-cloud-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz) | [`xyvenra-cloud-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-0.1.1.mcpb) | `93b4930c5253ba0f…` / `5b4025ef8f19054c…` |
-| Xyvenra Data | [`xyvenra-data-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-mcp-0.1.1.tgz) | [`xyvenra-data-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-0.1.1.mcpb) | `5f60a83ce1e21b4d…` / `54579e9bf157c25a…` |
-| Xyvenra Code | [`xyvenra-code-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-code-mcp-0.1.1.tgz) | [`xyvenra-code-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-code-0.1.1.mcpb) | `b697ed6e6d4b04e9…` / `941ba8e07411330f…` |
-| Xyvenra Mobile | [`xyvenra-mobile-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-mobile-mcp-0.1.1.tgz) | [`xyvenra-mobile-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-mobile-0.1.1.mcpb) | `6df0d0848e90c64d…` / `9defd24d3bddde7f…` |
-| Xyvenra Studio | [`xyvenra-studio-mcp-0.1.1.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-studio-mcp-0.1.1.tgz) | [`xyvenra-studio-0.1.1.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-studio-0.1.1.mcpb) | `7b0a9075df754a76…` / `7163e9ab491e7f60…` |
+| Xyvenra Cloud | [`xyvenra-cloud-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz) | [`xyvenra-cloud-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-0.1.2.mcpb) | `4ef45fbd5e58e7bc…` / `7573510f957fe523…` |
+| Xyvenra Data | [`xyvenra-data-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-data-mcp-0.1.2.tgz) | [`xyvenra-data-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-data-0.1.2.mcpb) | `d7516fb7d18d7b50…` / `090dfa87c75ef35d…` |
+| Xyvenra Code | [`xyvenra-code-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-code-mcp-0.1.2.tgz) | [`xyvenra-code-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-code-0.1.2.mcpb) | `89c14a4ac12f9fb6…` / `fe4ef4ca97d73087…` |
+| Xyvenra Mobile | [`xyvenra-mobile-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-mobile-mcp-0.1.2.tgz) | [`xyvenra-mobile-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-mobile-0.1.2.mcpb) | `4b7cc23412233474…` / `b62ebaec9c0d5eff…` |
+| Xyvenra Studio | [`xyvenra-studio-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-studio-mcp-0.1.2.tgz) | [`xyvenra-studio-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-studio-0.1.2.mcpb) | `77842c26daa5a7c9…` / `cb20433d1bd9f5a7…` |
 
 **Claude Desktop**: open the `.mcpb` file and enter your Xyvenra key when asked, or add it by hand to `claude_desktop_config.json`:
 
@@ -60,7 +60,7 @@ Every plugin is attached to the [v0.1.1 release](https://github.com/LAHutchins91
   "mcpServers": {
     "xyvenra-cloud": {
       "command": "npx",
-      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz"],
+      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz"],
       "env": { "XYVENRA_API_KEY": "xyv_plat_..." }
     }
   }
@@ -74,14 +74,14 @@ Every plugin is attached to the [v0.1.1 release](https://github.com/LAHutchins91
   "mcpServers": {
     "xyvenra-cloud": {
       "command": "npx",
-      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-cloud-mcp-0.1.1.tgz"],
+      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz"],
       "env": { "XYVENRA_API_KEY": "${env:XYVENRA_API_KEY}" }
     }
   }
 }
 ```
 
-**Any MCP client**: `XYVENRA_API_KEY=xyv_plat_... npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-<cloud|data|code|mobile|studio>-mcp-0.1.1.tgz`
+**Any MCP client**: `XYVENRA_API_KEY=xyv_plat_... npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-<cloud|data|code|mobile|studio>-mcp-0.1.2.tgz`
 
 The five servers are also listed in the official MCP Registry as `io.github.LAHutchins91/xyvenra-<name>`.
 
@@ -89,7 +89,11 @@ Create your key at https://xyvenra.com/app/keys (Node.js 20 or newer required). 
 
 ## Pricing
 
-The plugins are free and MIT licensed. Xyvenra products have a Free plan each; paid plans are listed in each plugin's README under "Free vs paid" and at https://xyvenra.com/#pricing. No tax is added on top of listed prices.
+The plugins are free and MIT licensed. Every Xyvenra product has a Free plan, no card needed. Paid plans (read from the live pricing page on December 12, 2026): Cloud Pro $12/month, Data Pro $15 (Team $149), Code Plus $5 (Premium $19), Mobile Starter $5 (Production $19), Studio Standard $9 (Pro $49). All-in is $29/month or $290/year for the five starter plans. Checkout is open at https://xyvenra.com/#pricing, the price shown is the total, and no tax is added on top. Compare against other tools at https://xyvenra.com/compare.
+
+## Hosted remote (no install)
+
+Each product also has a hosted MCP endpoint with OAuth sign-in: https://xyvenra.com/mcp/cloud, /mcp/data, /mcp/code, /mcp/mobile and /mcp/studio.
 
 ## License
 

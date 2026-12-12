@@ -1,6 +1,6 @@
 {
   "name": "@xyvenra/code-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.LAHutchins91/xyvenra-code",
   "description": "MCP server for Xyvenra Code (stdio and streamable HTTP), authenticated with your own Xyvenra platform API key.",
   "license": "MIT",

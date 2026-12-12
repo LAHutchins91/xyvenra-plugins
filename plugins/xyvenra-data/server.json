@@ -8,13 +8,13 @@
     "source": "github",
     "subfolder": "plugins/xyvenra-data"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-0.1.1.mcpb",
-      "fileSha256": "54579e9bf157c25ae36c21805aa7d8b145373b815d3082debd67c02821f6c663",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-data-0.1.2.mcpb",
+      "fileSha256": "090dfa87c75ef35dc87c03c2459d27e074bdfc3644316a5054505f3cd9b00cf4",
       "transport": {
         "type": "stdio"
       },

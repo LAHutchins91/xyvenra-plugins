@@ -2,7 +2,7 @@
 
 ![Xyvenra Data](assets/logo.png)
 
-Work with **Xyvenra Data** projects, tables, records and files from Cursor, Claude Code or any MCP client. It works like the Supabase plugin, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.1; npm publication pending.
+Work with **Xyvenra Data** projects, tables, records and files from Cursor, Claude Code or any MCP client. It works like the Supabase plugin, built for Xyvenra. By **Ouroboros Apps LLC** · https://xyvenra.com · version 0.1.2.
 
 The package contains:
 
@@ -20,17 +20,17 @@ The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHu
 
 Then select **Xyvenra Data** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
 
-After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+Once the npm package is published (not yet; use the GitHub Release install below meanwhile), an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
 
 ```sh
 npx -y @xyvenra/data-mcp
 ```
 
-The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+The command starts a stdio server and waits for the MCP host. No key should be placed in the command or chat.
 
 ## Tools
 
-Version 0.1.1 exposes **21 tools**; npm publication is pending.
+Version 0.1.2 exposes **21 tools**.
 
 | Tool | Kind | What it does | Xyvenra route |
 |---|---|---|---|
@@ -126,7 +126,7 @@ These Xyvenra features exist, but their routes don't accept a platform API key. 
 - Project API keys (list, create, rotate, revoke): `/api/data/keys` and `/api/data/v1/{project}/keys/*` need browser sign-in.
 - Project-key usage snapshot and capabilities (the account-scoped plan is available through `data_plan`): `/api/data/v1/{project}/usage` and `/capabilities` need a project key or browser sign-in.
 - Storage buckets, signed URLs, grants, functions, cron, realtime, vector search, import, restore, and project or table rename: project key or browser sign-in only.
-- Raw SQL: not offered by Xyvenra. Queries go through the structured `database` API.
+- Raw SQL: the SQL editor (Data Pro and Team) lives in the Xyvenra app. This plugin queries through the structured `database` API only.
 
 ## Skills
 
@@ -141,7 +141,7 @@ MIT © 2026 Ouroboros Apps LLC
 Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
 
 ```
-npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-data-mcp-0.1.1.tgz
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-data-mcp-0.1.2.tgz
 ```
 
 Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
@@ -152,12 +152,18 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/data`. A
 
 ## Free vs paid
 
-These are repository catalog plans, not a claim that paid checkout or every feature is open. Account eligibility and separate rollout gates still apply. Connecting the plugin never starts a purchase.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
 
-| Plan | Monthly | Yearly | Product plan details |
+| Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 3 projects; 10 tables/project; 250 records/account; 500 MB database/project; 100 files/account, 1 MB/file and 50 MB/account; 5 GB monthly egress; 1000 monthly app users; 200 realtime connections; no inactivity pause. |
-| Pro (catalog; gated) | $15 | $150 | Private projects, typed tables, records, files and project-scoped API keys; export/restore your own snapshots. Existing project, record and file limits apply. Keep your own exports; off-server backups are not included. |
-| Team (catalog; gated) | $149 | $1490 | Currently the same workspace features and limits as Data Pro. No team membership, invitations or organization administration. Keep your own exports; off-server backups are not included. |
+| Free | $0 | $0 | 3 projects; 10 tables per project; 250 records across your account (16 KB each); 100 private files, 1 MB each, 50 MB total; projects never pause; nightly encrypted off-site backup and restore of your own backups on every plan. |
+| Pro | $15 | $150 | 25 projects, 100 tables each; 100,000 records; 2 GB of files; SQL editor (private Postgres per project). |
+| Team | $149 | $1,490 | 100 projects, 250 tables each; 1,000,000 records; 10 GB of files; SQL editor; invite members with viewer and editor roles; audit log. |
 
-These are product catalog limits; availability remains separately gated. This plugin’s platform-key file route is capped at 1 MB/file, 100 files and 50 MB/account. The plugin does not offer raw SQL, app-user administration, project-key management, restore, or realtime subscriptions.
+This plugin's platform-key file route is capped at 1 MB per file, 100 files and 50 MB per account, and it offers structured queries only. The SQL editor, project API keys, realtime, functions, backups and restore live in the Xyvenra app.
+
+Data Pro is $15 a month. Supabase Pro is $25 a month on its pricing page (read December 11, 2026); Supabase Free pauses projects after a week of inactivity, Xyvenra projects never pause. Details: https://xyvenra.com/compare.
+
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 37% less than the $46/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+
+The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

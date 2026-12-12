@@ -2,7 +2,7 @@
 
 Create, list, read, save and export saved Studio projects; manage their stored environment variables.
 
-Version 0.1.1 · Ouroboros Apps LLC · https://xyvenra.com
+Version 0.1.2 · Ouroboros Apps LLC · https://xyvenra.com
 
 ## Marketplace and npm installation
 
@@ -14,13 +14,13 @@ The source marketplace is [LAHutchins91/xyvenra-plugins](https://github.com/LAHu
 
 Then select **Xyvenra Studio** from that marketplace. Cursor uses the same source repository through its supported plugin installation flow. The source plugin includes the host manifests; the npm package is the standalone MCP server.
 
-After version 0.1.1 is available on npm, an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
+Once the npm package is published (not yet; use the GitHub Release install below meanwhile), an MCP host can launch it with this command, with `XYVENRA_API_KEY` supplied through the host's protected environment settings:
 
 ```sh
 npx -y @xyvenra/studio-mcp
 ```
 
-The command starts a stdio server and waits for the MCP host. These instructions do not confirm npm publication or directory approval. No key should be placed in the command or chat.
+The command starts a stdio server and waits for the MCP host. No key should be placed in the command or chat.
 
 ## Install and connect
 
@@ -38,7 +38,7 @@ node dist/server.mjs
 
 ## Tools
 
-Version 0.1.1 exposes **11 tools**; npm publication is pending.
+Version 0.1.2 exposes **11 tools**.
 
 - `studio_list_projects`
 - `studio_plan` — read the actual account plan and measured usage; unknown counters remain null, and real zeroes stay zero.
@@ -94,7 +94,7 @@ The shared client and runtime are common across the five product packages and ar
 Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
 
 ```
-npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.1/xyvenra-studio-mcp-0.1.1.tgz
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-studio-mcp-0.1.2.tgz
 ```
 
 Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.
@@ -112,14 +112,18 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/studio`.
 
 ## Free vs paid
 
-These are repository catalog plans, not a claim that paid checkout or every feature is open. Account eligibility and separate rollout gates still apply. Connecting the plugin never starts a purchase.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
 
-| Plan | Monthly | Yearly | Product plan details |
+| Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 20 BYOK generations/month; 6/minute; 10 saved projects; 500,000 bytes/project. |
-| Standard (catalog; gated) | $9 | $90 | 100 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), saved projects, source ZIP export and publishing to a Cloud site. Custom domains require verified ownership and working DNS. Context capacity depends on your provider and model. |
-| Pro (catalog; gated) | $49 | $490 | 750 monthly BYOK generations (1 credit = 1 BYOK generation; you supply your own provider key and that provider bills you directly; $0 model cost to Xyvenra), with the same editing and publishing features as Standard. Context capacity depends on your provider and model. |
+| Free | $0 | $0 | 20 generations a month with your own provider key; 10 saved projects; free source ZIP export; publish to a Cloud site; accessibility and SEO checks. |
+| Standard | $9 | $90 | 100 generations a month, 50 saved projects. One credit is one generation made with your own provider key; your provider bills you directly, at $0 model cost to Xyvenra. |
+| Pro | $49 | $490 | 750 generations a month, 250 saved projects, same editing and publishing features as Standard. |
 
-Paid product checkout and activation remain gated. This MCP plugin manages saved projects; your provider supplies the model and bills you directly.
+This plugin manages saved Studio projects (create, read, save, export). It does not run AI generation or publish. Your provider supplies the model and bills you directly.
 
-The catalog All-in bundle is $29/month or $290/year and includes Code Plus, Cloud Pro, Data Pro, Mobile Starter and Studio Standard. Separate bundle and product checkout gates still apply.
+Studio Standard is $9 a month. Emergent Standard is $20 a month on its pricing page (read December 11, 2026); Emergent's Free plan cannot publish to production, Xyvenra Free can publish to a Cloud site. Details: https://xyvenra.com/compare.
+
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 37% less than the $46/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+
+The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.
