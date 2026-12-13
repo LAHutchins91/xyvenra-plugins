@@ -95,6 +95,14 @@ The plugins are free and MIT licensed. Every Xyvenra product has a Free plan, no
 
 Each product also has a hosted MCP endpoint with OAuth sign-in: https://xyvenra.com/mcp/cloud, /mcp/data, /mcp/code, /mcp/mobile and /mcp/studio.
 
+## Glama
+
+These plugins are listed on Glama: [LAHutchins91/xyvenra-plugins on Glama](https://glama.ai/mcp/servers/LAHutchins91/xyvenra-plugins).
+
+[![LAHutchins91/xyvenra-plugins MCP server](https://glama.ai/mcp/servers/LAHutchins91/xyvenra-plugins/badges/score.svg)](https://glama.ai/mcp/servers/LAHutchins91/xyvenra-plugins)
+
+On that page you can browse the server's tools and check its quality score, and test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
+
 ## License
 
 MIT © 2026 Ouroboros Apps LLC
