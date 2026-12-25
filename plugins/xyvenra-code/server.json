@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LAHutchins91/xyvenra-code",
   "title": "Xyvenra Code by Ouroboros",
-  "description": "Read Xyvenra Code workspace status and manage stored environment variables from your agent.",
+  "description": "Xyvenra Code workspace status and env vars. Plus $6.50/mo, Premium $18/mo, All-in $29/mo.",
   "repository": {
     "url": "https://github.com/LAHutchins91/xyvenra-plugins",
     "source": "github",

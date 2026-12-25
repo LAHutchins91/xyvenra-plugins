@@ -1,0 +1,34 @@
+name: Edit MCP Registry descriptions
+
+# Updates the descriptions of the existing 0.1.3 registry entries in place.
+# Does not publish a new version and does not touch npm.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --version
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Edit the five 0.1.3 entries
+        run: |
+          TOKEN=$(python3 -c "import json,os;print(json.load(open(os.path.expanduser('~/.mcp_publisher_token')))['token'])")
+          for x in cloud data code mobile studio; do
+            name="io.github.LAHutchins91%2Fxyvenra-$x"
+            code=$(curl -s -o /tmp/out.json -w '%{http_code}' -X PUT "https://registry.modelcontextprotocol.io/v0/servers/$name/versions/0.1.3" \
+              -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+              --data @plugins/xyvenra-$x/server.json)
+            echo "$x HTTP $code"
+            python3 -c "import json;d=json.load(open('/tmp/out.json'));s=d.get('server',d);print('  ',s.get('name'),s.get('version'),'|',s.get('description'),'|',d.get('detail') or d.get('title') or '')" || cat /tmp/out.json
+          done
