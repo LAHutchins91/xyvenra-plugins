@@ -8,13 +8,13 @@
     "source": "github",
     "subfolder": "plugins/xyvenra-mobile"
   },
-  "version": "0.1.5",
+  "version": "0.1.6",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-mobile-0.1.2.mcpb",
-      "fileSha256": "b62ebaec9c0d5effaa02c4302795c66290c351f0a89d9eb3c6db0ec16f9c57bb",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-mobile-0.1.6.mcpb",
+      "fileSha256": "aa2d3e2cf5b7d0ccedb7824c00a4d2950021400149c622e8da2239815301b954",
       "transport": {
         "type": "stdio"
       },
@@ -30,7 +30,7 @@
     {
       "registryType": "npm",
       "identifier": "@xyvenra/mobile-mcp",
-      "version": "0.1.2",
+      "version": "0.1.6",
       "transport": {
         "type": "stdio"
       },

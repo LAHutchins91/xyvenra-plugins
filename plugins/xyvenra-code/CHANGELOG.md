@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 (2026-12-25)
+
+- Version 0.1.6 everywhere: npm package @xyvenra/code-mcp, MCP Registry entry, and the .mcpb and tarball files on the v0.1.6 GitHub release.
+- npm description reworded: signs in with your Xyvenra account token. AI included, no provider key. 14-day free trial, no card.
+- No tool changes.
+
 ## 0.1.5 (2026-12-25)
 
 - MCP Registry 0.1.5 description: AI is included in every plan with no API key, and every signup gets a 14-day free trial with no card. Current prices and plan limits. The npm package @xyvenra/code-mcp stays at 0.1.2 and the release files stay at v0.1.2.

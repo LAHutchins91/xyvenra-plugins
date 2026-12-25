@@ -41,17 +41,17 @@ Add the product URL to a client that supports Streamable HTTP and follow its Xyv
 
 The local packages and their optional loopback HTTP adapters remain available below. Each registry descriptor retains its existing MCPB/stdio package alongside the remote endpoint.
 
-### Without npm: GitHub Releases (v0.1.2)
+### Without npm: GitHub Releases (v0.1.6)
 
-Every plugin is attached to the [v0.1.2 release](https://github.com/LAHutchins91/xyvenra-plugins/releases/tag/v0.1.2) as an npm-style tarball and as an MCPB bundle. Full SHA-256 values are in `SHA256SUMS.txt` on the release. Node.js 20 or newer is required.
+Every plugin is attached to the [v0.1.6 release](https://github.com/LAHutchins91/xyvenra-plugins/releases/tag/v0.1.6) as an npm-style tarball and as an MCPB bundle. Full SHA-256 values are in `SHA256SUMS.txt` on the release. Node.js 20 or newer is required.
 
 | Plugin | Tarball | MCPB bundle | SHA-256 (tgz / mcpb) |
 |---|---|---|---|
-| Xyvenra Cloud | [`xyvenra-cloud-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz) | [`xyvenra-cloud-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-0.1.2.mcpb) | `4ef45fbd5e58e7bc…` / `7573510f957fe523…` |
-| Xyvenra Data | [`xyvenra-data-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-data-mcp-0.1.2.tgz) | [`xyvenra-data-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-data-0.1.2.mcpb) | `d7516fb7d18d7b50…` / `090dfa87c75ef35d…` |
-| Xyvenra Code | [`xyvenra-code-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-code-mcp-0.1.2.tgz) | [`xyvenra-code-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-code-0.1.2.mcpb) | `89c14a4ac12f9fb6…` / `fe4ef4ca97d73087…` |
-| Xyvenra Mobile | [`xyvenra-mobile-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-mobile-mcp-0.1.2.tgz) | [`xyvenra-mobile-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-mobile-0.1.2.mcpb) | `4b7cc23412233474…` / `b62ebaec9c0d5eff…` |
-| Xyvenra Studio | [`xyvenra-studio-mcp-0.1.2.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-studio-mcp-0.1.2.tgz) | [`xyvenra-studio-0.1.2.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-studio-0.1.2.mcpb) | `77842c26daa5a7c9…` / `cb20433d1bd9f5a7…` |
+| Xyvenra Cloud | [`xyvenra-cloud-mcp-0.1.6.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-cloud-mcp-0.1.6.tgz) | [`xyvenra-cloud-0.1.6.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-cloud-0.1.6.mcpb) | `1924ca2c578b146b…` / `f22c446808d09ce4…` |
+| Xyvenra Data | [`xyvenra-data-mcp-0.1.6.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-data-mcp-0.1.6.tgz) | [`xyvenra-data-0.1.6.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-data-0.1.6.mcpb) | `ad11c48c826191bc…` / `02bcd3d40feacf61…` |
+| Xyvenra Code | [`xyvenra-code-mcp-0.1.6.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-code-mcp-0.1.6.tgz) | [`xyvenra-code-0.1.6.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-code-0.1.6.mcpb) | `f18150614abb48e5…` / `8dcb4dae930a8a47…` |
+| Xyvenra Mobile | [`xyvenra-mobile-mcp-0.1.6.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-mobile-mcp-0.1.6.tgz) | [`xyvenra-mobile-0.1.6.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-mobile-0.1.6.mcpb) | `34ea87efb186ec39…` / `aa2d3e2cf5b7d0cc…` |
+| Xyvenra Studio | [`xyvenra-studio-mcp-0.1.6.tgz`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-studio-mcp-0.1.6.tgz) | [`xyvenra-studio-0.1.6.mcpb`](https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-studio-0.1.6.mcpb) | `c53ec8b614dec917…` / `a876ff273df809ab…` |
 
 **Claude Desktop**: open the `.mcpb` file and enter your Xyvenra key when asked, or add it by hand to `claude_desktop_config.json`:
 
@@ -60,7 +60,7 @@ Every plugin is attached to the [v0.1.2 release](https://github.com/LAHutchins91
   "mcpServers": {
     "xyvenra-cloud": {
       "command": "npx",
-      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz"],
+      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-cloud-mcp-0.1.6.tgz"],
       "env": { "XYVENRA_API_KEY": "xyv_plat_..." }
     }
   }
@@ -74,14 +74,14 @@ Every plugin is attached to the [v0.1.2 release](https://github.com/LAHutchins91
   "mcpServers": {
     "xyvenra-cloud": {
       "command": "npx",
-      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz"],
+      "args": ["-y", "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-cloud-mcp-0.1.6.tgz"],
       "env": { "XYVENRA_API_KEY": "${env:XYVENRA_API_KEY}" }
     }
   }
 }
 ```
 
-**Any MCP client**: `XYVENRA_API_KEY=xyv_plat_... npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-<cloud|data|code|mobile|studio>-mcp-0.1.2.tgz`
+**Any MCP client**: `XYVENRA_API_KEY=xyv_plat_... npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-<cloud|data|code|mobile|studio>-mcp-0.1.6.tgz`
 
 The five servers are also listed in the official MCP Registry as `io.github.LAHutchins91/xyvenra-<name>`.
 

@@ -1,7 +1,7 @@
 import type { PluginDefinition } from './runtime.js';
 import { registerCloudTools } from './tools.js';
 
-export const VERSION = '0.1.5';
+export const VERSION = '0.1.6';
 
 export const cloudPlugin: PluginDefinition = {
   product: 'cloud',
