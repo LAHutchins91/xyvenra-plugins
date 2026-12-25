@@ -80,7 +80,7 @@ test('cloud_deploy sends html, a local file, or a Studio project, exactly one', 
   assert.deepEqual(t.calls[2].body, { siteId: SITE, projectId: studio });
   const none = await t.call('cloud_deploy', { siteId: SITE });
   const both = await t.call('cloud_deploy', { siteId: SITE, html: 'a', studioProjectId: studio });
-  const big = await t.call('cloud_deploy', { siteId: SITE, html: 'x'.repeat(180 * 1024 + 1) });
+  const big = await t.call('cloud_deploy', { siteId: SITE, html: 'x'.repeat(500_000 + 1) });
   assert.ok(none.isError && both.isError && big.isError);
   assert.equal(t.calls.length, 3);
   await t.close();

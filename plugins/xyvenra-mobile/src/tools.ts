@@ -32,7 +32,7 @@ if (PRODUCT !== 'code') {
   } else {
     add('save_project', 'Save the Studio source', 'Save supplied Studio fields. files replaces the entire source map; read first and preserve untouched files. html must be a complete preview matching those files. Studio has no version-conflict precondition: avoid concurrent edits and read back. Does not publish, call a model, or consume generation credits.', 'project', { action: 'save' }, false, {
       projectId, name: name.optional(), prompt: z.string().max(4000).refine(v => !v.includes('\0')).optional(),
-      html: z.string().refine(v => /^\s*<!doctype html/i.test(v) && /<\/html>\s*$/i.test(v) && Buffer.byteLength(v, 'utf8') <= 180_000, 'Complete HTML must be at most 180 KB.').optional(),
+      html: z.string().refine(v => /^\s*<!doctype html/i.test(v) && /<\/html>\s*$/i.test(v) && Buffer.byteLength(v, 'utf8') <= 500_000, 'Complete HTML must be at most 500 KB.').optional(),
       files: z.record(z.string(), z.string()).refine(v => typeof v['index.html'] === 'string' && Buffer.byteLength(JSON.stringify(v), 'utf8') <= 500_000, 'Source must contain index.html and fit within 500 KB.').optional()
     });
     const save = definitions.at(-1)!;
