@@ -8,13 +8,13 @@
     "source": "github",
     "subfolder": "plugins/xyvenra-studio"
   },
-  "version": "0.1.5",
+  "version": "0.1.6",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-studio-0.1.2.mcpb",
-      "fileSha256": "cb20433d1bd9f5a7371877e41e5cf1d75011e8e9f111311dbef5a207d3c448e9",
+      "identifier": "https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-studio-0.1.6.mcpb",
+      "fileSha256": "a876ff273df809ab5dca223308d3b116c4d3718f6c62f50c4b4a8f46ebede3c0",
       "transport": {
         "type": "stdio"
       },
@@ -30,7 +30,7 @@
     {
       "registryType": "npm",
       "identifier": "@xyvenra/studio-mcp",
-      "version": "0.1.2",
+      "version": "0.1.6",
       "transport": {
         "type": "stdio"
       },

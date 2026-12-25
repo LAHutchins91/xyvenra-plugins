@@ -130,7 +130,7 @@ MIT © 2026 Ouroboros Apps LLC
 Each release carries an npm-style tarball and an MCPB bundle. Check the SHA-256 values in the release notes.
 
 ```
-npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.2/xyvenra-cloud-mcp-0.1.2.tgz
+npx -y https://github.com/LAHutchins91/xyvenra-plugins/releases/download/v0.1.6/xyvenra-cloud-mcp-0.1.6.tgz
 ```
 
 Set `XYVENRA_API_KEY` in your host's MCP env. Claude Desktop: open the `.mcpb` file from the release and enter your key when asked. See the root README for Cursor and Claude Desktop JSON snippets.

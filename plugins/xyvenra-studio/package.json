@@ -1,8 +1,8 @@
 {
   "name": "@xyvenra/studio-mcp",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "mcpName": "io.github.LAHutchins91/xyvenra-studio",
-  "description": "MCP server for Xyvenra Studio (stdio and streamable HTTP), authenticated with your own Xyvenra platform API key.",
+  "description": "MCP server for Xyvenra Studio (stdio and streamable HTTP). Signs in with your Xyvenra account token. AI included, no provider key. 14-day free trial, no card.",
   "license": "MIT",
   "author": "Ouroboros Apps LLC",
   "homepage": "https://xyvenra.com",
