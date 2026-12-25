@@ -6,7 +6,7 @@
   "publisher": "Ouroboros Apps LLC",
   "listingStatus": "published_github_release_and_mcp_registry_other_directories_pending",
   "tagline": "Review, manage and export saved Studio app source from your assistant.",
-  "description": "Xyvenra Studio by Ouroboros connects a compatible MCP assistant to saved Studio browser apps on your Xyvenra account. Find projects, create a saved starter, read existing HTML and source files, save a deliberate replacement, or export the project ZIP. Stored environment-variable settings and next-step guidance are available through separate tools, with requests scoped to Studio and the authenticated owner.\n\nRead the current project before changing it. Studio saves can replace the full source map and do not currently provide a revision precondition, so coordinate concurrent edits carefully. Secret values remain hidden in tool responses. ZIP export returns bytes without writing local files or publishing a site.\n\nThe package does not generate an app with AI, call a model, deploy a website, or purchase an upgrade. Studio generation allowances belong to the product; you provide your own model key and the provider bills you directly. Use Node.js 20 or newer with a protected platform API key, over stdio or optional loopback HTTP.\n\nThe studio_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
+  "description": "Xyvenra Studio by Ouroboros connects a compatible MCP assistant to saved Studio browser apps on your Xyvenra account. Find projects, create a saved starter, read existing HTML and source files, save a deliberate replacement, or export the project ZIP. Stored environment-variable settings and next-step guidance are available through separate tools, with requests scoped to Studio and the authenticated owner.\n\nRead the current project before changing it. Studio saves can replace the full source map and do not currently provide a revision precondition, so coordinate concurrent edits carefully. Secret values remain hidden in tool responses. ZIP export returns bytes without writing local files or publishing a site.\n\nThe package does not generate an app with AI, call a model, deploy a website, or purchase an upgrade. AI is included in the Studio plan. Use Node.js 20 or newer with a protected platform API key, over stdio or optional loopback HTTP.\n\nThe studio_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
   "tools": [
     {
       "name": "studio_list_projects",
@@ -59,7 +59,7 @@
     "free": {
       "priceMonthly": 0,
       "limits": {
-        "generations_monthly": 20,
+        "generations_monthly": 15,
         "generations_per_minute": 6,
         "saved_projects": 10,
         "project_bytes": 500000
@@ -75,7 +75,7 @@
         "trialDays": 0,
         "catalogOffered": true,
         "availability": "Checkout open on xyvenra.com (checked December 25, 2026).",
-        "usage": "100 generations a month with your own provider key, 50 saved projects, source ZIP, publish to a Cloud site."
+        "usage": "1,000 included DeepSeek V4 Flash AI requests a month, 50 saved projects, source ZIP, publish to a Cloud site."
       },
       {
         "key": "app-builder-pro",
@@ -85,7 +85,7 @@
         "trialDays": 0,
         "catalogOffered": true,
         "availability": "Checkout open on xyvenra.com (checked December 25, 2026).",
-        "usage": "750 generations a month with your own provider key, 250 saved projects, same features as Standard."
+        "usage": "3,000 included AI requests a month, up to 150 of them on DeepSeek V4 Pro, 250 saved projects, same features as Standard."
       }
     ],
     "allIn": {

@@ -112,11 +112,11 @@ Checkout is open on https://xyvenra.com/#pricing. The price you see is the total
 
 | Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 200 AI requests a month with your own provider key (10 a minute); chat, edits and Agent with review before anything is written; local Git status, diff and commit; reviewed draft pull requests through the Xyvenra GitHub App; 20 saved chats. |
+| Free | $0 | $0 | 15 included DeepSeek V4 Flash AI requests a month (10 a minute); chat, edits and Agent with review before anything is written; local Git status, diff and commit; reviewed draft pull requests through the Xyvenra GitHub App; 20 saved chats. |
 | Plus | $6.50 | $65 | 2,000 included DeepSeek V4 Flash AI requests a month, no API key needed; 14-day trial. Same workspace with a bigger allowance, up to 20 files and 80,000 characters per AI request, and a hosted terminal with background jobs. |
 | Premium | $18 | $180 | 5,000 included DeepSeek V4 Flash AI requests a month, up to 300 on DeepSeek V4 Pro; 14-day trial. Everything in Plus, with up to 50 files and 200,000 characters per AI request and up to 20 saved checkpoints kept in your account. |
 
-Paid Code plans include a monthly allowance of DeepSeek V4 AI requests with no API key needed. If you use your own AI provider key instead, that provider bills you directly. This plugin reads workspace status and manages stored environment variables only. It does not edit files, run models or open terminals.
+AI is included in Code plans, with a monthly allowance of DeepSeek V4 AI requests. This plugin reads workspace status and manages stored environment variables only. It does not edit files, run models or open terminals.
 
 Code Plus is $6.50 a month ($65 a year) and Code Premium is $18 a month ($180 a year). Every price: https://xyvenra.com/compare/prices. See https://xyvenra.com/compare for comparisons.
 

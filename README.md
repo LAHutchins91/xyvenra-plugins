@@ -100,7 +100,7 @@ The plugins are free and MIT licensed. Every Xyvenra product has a Free plan, no
 | Xyvenra Data Team | $149/month or $1,490/year | 100 projects, 2,000,000 records, 10 GB of files |
 | Xyvenra Mobile Starter | $5/month or $50/year | 50 saved projects |
 | Xyvenra Mobile Production | $19/month or $190/year | 250 saved projects |
-| Xyvenra Studio Standard | $9/month or $90/year | 100 generations a month with your own key |
+| Xyvenra Studio Standard | $9/month or $90/year | 1,000 included DeepSeek V4 Flash AI requests a month |
 | Xyvenra All-in | $29/month or $290/year | Code Plus, Cloud Pro, Data Pro, Mobile Starter and Studio Standard ($47.50/month bought one by one) |
 
 Cloud Free sites hold up to 50 pages and 10 MB each. Limits stop the action instead of billing you: there is no overage billing. Checkout is open at https://xyvenra.com/#pricing, the price shown is the total, and no tax is added on top. Every price: https://xyvenra.com/compare/prices. All-in bundle: https://xyvenra.com/all-in. Compare against other tools at https://xyvenra.com/compare.

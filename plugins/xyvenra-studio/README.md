@@ -116,11 +116,11 @@ Checkout is open on https://xyvenra.com/#pricing. The price you see is the total
 
 | Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 20 generations a month with your own provider key; 10 saved projects; free source ZIP export; publish to a Cloud site; accessibility and SEO checks. |
-| Standard | $9 | $90 | 100 generations a month, 50 saved projects. One credit is one generation made with your own provider key; your provider bills you directly, at $0 model cost to Xyvenra. |
-| Pro | $49 | $490 | 750 generations a month, 250 saved projects, same editing and publishing features as Standard. |
+| Free | $0 | $0 | 15 included DeepSeek V4 Flash AI requests a month; 10 saved projects; free source ZIP export; publish to a Cloud site; accessibility and SEO checks. |
+| Standard | $9 | $90 | 1,000 included DeepSeek V4 Flash AI requests a month, 50 saved projects. AI is included in the plan. |
+| Pro | $49 | $490 | 3,000 included AI requests a month, up to 150 of them on DeepSeek V4 Pro, 250 saved projects, same editing and publishing features as Standard. |
 
-This plugin manages saved Studio projects (create, read, save, export). It does not run AI generation or publish. Your provider supplies the model and bills you directly.
+This plugin manages saved Studio projects (create, read, save, export). It does not run AI generation or publish. AI is included in the Studio plan.
 
 Studio Standard is $9 a month. Every price: https://xyvenra.com/compare/prices. Emergent Standard is $20 a month on its pricing page (read December 11, 2026); Emergent's Free plan cannot publish to production, Xyvenra Free can publish to a Cloud site. Details: https://xyvenra.com/compare.
 
