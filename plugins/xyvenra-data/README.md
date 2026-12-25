@@ -152,18 +152,18 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/data`. A
 
 ## Free vs paid
 
-Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices and limits below were checked on the live Xyvenra pricing pages on December 25, 2026.
 
 | Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 3 projects; 10 tables per project; 250 records across your account (16 KB each); 100 private files, 1 MB each, 50 MB total; projects never pause; nightly encrypted off-site backup and restore of your own backups on every plan. |
-| Pro | $15 | $150 | 25 projects, 100 tables each; 100,000 records; 2 GB of files; SQL editor (private Postgres per project). |
-| Team | $149 | $1,490 | 100 projects, 250 tables each; 1,000,000 records; 10 GB of files; SQL editor; invite members with viewer and editor roles; audit log. |
+| Free | $0 | $0 | 3 projects; 10 tables per project; 1,000 records across your account (16 KB each); 100 private files, 1 MB each, 50 MB total; projects never pause; nightly encrypted off-site backup and restore of your own backups on every plan. |
+| Pro | $15 | $150 | 25 projects, 100 tables each; 250,000 records; 2 GB of files; SQL editor (private Postgres per project). |
+| Team | $149 | $1,490 | 100 projects, 250 tables each; 2,000,000 records; 10 GB of files; SQL editor; invite members with viewer and editor roles; audit log. |
 
 This plugin's platform-key file route is capped at 1 MB per file, 100 files and 50 MB per account, and it offers structured queries only. The SQL editor, project API keys, realtime, functions, backups and restore live in the Xyvenra app.
 
-Data Pro is $15 a month. Supabase Pro is $25 a month on its pricing page (read December 11, 2026); Supabase Free pauses projects after a week of inactivity, Xyvenra projects never pause. Details: https://xyvenra.com/compare.
+Data Pro is $15 a month and Data Team is $149 a month. Limits stop the write instead of billing you: there is no overage billing. Every price: https://xyvenra.com/compare/prices. Supabase Pro is $25 a month on its pricing page (read December 11, 2026); Supabase Free pauses projects after a week of inactivity, Xyvenra projects never pause. Details: https://xyvenra.com/compare.
 
-**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan. Details: https://xyvenra.com/all-in. Every price side by side: https://xyvenra.com/compare/prices.
 
 The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

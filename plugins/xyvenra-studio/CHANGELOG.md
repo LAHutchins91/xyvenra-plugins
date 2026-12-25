@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 (2026-12-25)
+
+- Refreshed prices and limits to the December 25, 2026 relaunch: Code Plus $6.50/$65, Code Premium $18/$180, All-in $29/$290.
+- Linked https://xyvenra.com/compare/prices and https://xyvenra.com/all-in.
+- Plugin manifest version bumped. The npm package @xyvenra/studio-mcp stays at 0.1.2.
+- No tool changes.
+
 ## 0.1.2 (2026-12-12)
 
 - Refreshed plan and pricing copy to match the live Xyvenra pricing page (checkout open, current Free and paid limits, All-in bundle).

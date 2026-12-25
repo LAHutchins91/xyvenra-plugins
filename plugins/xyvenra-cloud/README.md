@@ -141,17 +141,17 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/cloud`. 
 
 ## Free vs paid
 
-Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices and limits below were checked on the live Xyvenra pricing pages on December 25, 2026.
 
 | Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
-| Free | $0 | $0 | 3 static sites with free HTTPS; 100 deploys a day; 4 MB ZIP; 5 saved versions per site; 1 custom domain per site; forms and sitemaps built in; commercial use allowed. Bandwidth is not metered yet. |
-| Pro | $12 | $120 | Up to 100 static sites, plus server code (Node.js), scheduled jobs and site logs. Custom domains need verified ownership and working DNS. |
+| Free | $0 | $0 | 3 static sites with free HTTPS; 100 deploys a day; 4 MB ZIP; 5 saved versions per site; 1 custom domain per site; forms and sitemaps built in; commercial use allowed. Each site holds up to 50 pages and 10 MB. Going over a limit stops the save; there is no overage billing. |
+| Pro | $12 | $120 | Up to 100 static sites, each up to 500 pages and 100 MB, plus server code (Node.js), scheduled jobs and site logs. Custom domains need verified ownership and working DNS. Going over a limit stops the save; there is no overage billing. |
 
 The MCP plugin publishes one self-contained HTML page up to 184,320 bytes (180 KiB). ZIP upload, custom domains, server code, scheduled jobs, logs, history and rollback live in the Xyvenra app; the plan allowances do not add those tools to this plugin.
 
-Cloud Pro is $12 a month. See https://xyvenra.com/compare for how Xyvenra lines up against other hosts.
+Cloud Pro is $12 a month. See https://xyvenra.com/compare/prices for every Xyvenra price and https://xyvenra.com/compare for how Xyvenra lines up against other hosts.
 
-**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan. Details: https://xyvenra.com/all-in. Every price side by side: https://xyvenra.com/compare/prices.
 
 The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

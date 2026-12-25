@@ -6,14 +6,14 @@
     "email": "ouroborosplugins@gmail.com"
   },
   "metadata": {
-    "description": "Xyvenra Cloud, Data, Code, Mobile and Studio plugins by Ouroboros."
+    "description": "Xyvenra Cloud, Data, Code, Mobile and Studio plugins by Ouroboros. Code Plus $6.50/month, Premium $18/month, All-in $29/month. Prices: https://xyvenra.com/compare/prices"
   },
   "plugins": [
     {
       "name": "xyvenra-cloud",
       "source": "./plugins/xyvenra-cloud",
-      "description": "Xyvenra Cloud by Ouroboros: Deploy and manage Xyvenra Cloud static sites from your agent.",
-      "version": "0.1.2",
+      "description": "Xyvenra Cloud by Ouroboros: Deploy and manage Xyvenra Cloud static sites from your agent. Cloud Pro $12/month. Free sites: 50 pages / 10 MB. Pro sites: 500 pages / 100 MB. No overage billing.",
+      "version": "0.1.3",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -30,8 +30,8 @@
     {
       "name": "xyvenra-data",
       "source": "./plugins/xyvenra-data",
-      "description": "Xyvenra Data by Ouroboros: Work with Xyvenra Data projects, tables, records and files from your agent.",
-      "version": "0.1.2",
+      "description": "Xyvenra Data by Ouroboros: Work with Xyvenra Data projects, tables, records and files from your agent. Data Pro $15/month, Data Team $149/month.",
+      "version": "0.1.3",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -48,8 +48,8 @@
     {
       "name": "xyvenra-code",
       "source": "./plugins/xyvenra-code",
-      "description": "Xyvenra Code by Ouroboros: Read Xyvenra Code workspace status and manage stored environment variables from your agent.",
-      "version": "0.1.2",
+      "description": "Xyvenra Code by Ouroboros: Read Xyvenra Code workspace status and manage stored environment variables from your agent. Plus $6.50/month or $65/year (2,000 requests). Premium $18/month or $180/year (5,000 requests, up to 300 on V4 Pro). All-in $29/month or $290/year.",
+      "version": "0.1.3",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -66,8 +66,8 @@
     {
       "name": "xyvenra-mobile",
       "source": "./plugins/xyvenra-mobile",
-      "description": "Xyvenra Mobile by Ouroboros: Create, read and export Xyvenra Mobile Expo starter drafts from your agent.",
-      "version": "0.1.2",
+      "description": "Xyvenra Mobile by Ouroboros: Create, read and export Xyvenra Mobile Expo starter drafts from your agent. Mobile Starter $5/month, Mobile Production $19/month.",
+      "version": "0.1.3",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"
@@ -84,8 +84,8 @@
     {
       "name": "xyvenra-studio",
       "source": "./plugins/xyvenra-studio",
-      "description": "Xyvenra Studio by Ouroboros: Create, read, save and export Xyvenra Studio projects from your agent.",
-      "version": "0.1.2",
+      "description": "Xyvenra Studio by Ouroboros: Create, read, save and export Xyvenra Studio projects from your agent. Studio Standard $9/month.",
+      "version": "0.1.3",
       "author": {
         "name": "Ouroboros Apps LLC",
         "email": "ouroborosplugins@gmail.com"

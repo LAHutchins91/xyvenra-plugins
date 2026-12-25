@@ -89,7 +89,21 @@ Create your key at https://xyvenra.com/app/keys (Node.js 20 or newer required). 
 
 ## Pricing
 
-The plugins are free and MIT licensed. Every Xyvenra product has a Free plan, no card needed. Paid plans (read from the live pricing page on December 12, 2026): Cloud Pro $12/month, Data Pro $15 (Team $149), Code Plus $6.50 (Premium $18), Mobile Starter $5 (Production $19), Studio Standard $9 (Pro $49). All-in is $29/month or $290/year for the five starter plans. Checkout is open at https://xyvenra.com/#pricing, the price shown is the total, and no tax is added on top. Compare against other tools at https://xyvenra.com/compare.
+The plugins are free and MIT licensed. Every Xyvenra product has a Free plan, no card needed. Paid plans (checked on the live pricing pages on December 25, 2026):
+
+| Plan | Price | What you get |
+|---|---|---|
+| Xyvenra Code Plus | $6.50/month or $65/year | 2,000 included AI requests a month |
+| Xyvenra Code Premium | $18/month or $180/year | 5,000 included AI requests a month, up to 300 of them on V4 Pro |
+| Xyvenra Cloud Pro | $12/month or $120/year | Up to 100 static sites; each site up to 500 pages and 100 MB |
+| Xyvenra Data Pro | $15/month or $150/year | 25 projects, 250,000 records, 2 GB of files |
+| Xyvenra Data Team | $149/month or $1,490/year | 100 projects, 2,000,000 records, 10 GB of files |
+| Xyvenra Mobile Starter | $5/month or $50/year | 50 saved projects |
+| Xyvenra Mobile Production | $19/month or $190/year | 250 saved projects |
+| Xyvenra Studio Standard | $9/month or $90/year | 100 generations a month with your own key |
+| Xyvenra All-in | $29/month or $290/year | Code Plus, Cloud Pro, Data Pro, Mobile Starter and Studio Standard ($47.50/month bought one by one) |
+
+Cloud Free sites hold up to 50 pages and 10 MB each. Limits stop the action instead of billing you: there is no overage billing. Checkout is open at https://xyvenra.com/#pricing, the price shown is the total, and no tax is added on top. Every price: https://xyvenra.com/compare/prices. All-in bundle: https://xyvenra.com/all-in. Compare against other tools at https://xyvenra.com/compare.
 
 ## Hosted remote (no install)
 

@@ -60,10 +60,11 @@
         "deploy_zip_bytes": 4000000,
         "saved_versions_per_site": 5,
         "custom_domains_per_site": 1,
-        "build_minutes_monthly": 0
+        "build_minutes_monthly": 0,
+        "pages_per_site": 50,
+        "site_bytes": 10000000
       },
-      "availability": "Free plan, no card. Account eligibility and route-specific limits apply.",
-      "bandwidthNote": "Bandwidth is not metered yet."
+      "availability": "Free plan, no card. Account eligibility and route-specific limits apply."
     },
     "paid": [
       {
@@ -72,8 +73,12 @@
         "priceMonthly": 12,
         "priceYearly": 120,
         "catalogOffered": true,
-        "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
-        "usage": "Up to 100 static sites, server code (Node.js), scheduled jobs and site logs. Custom domains need verified ownership and working DNS."
+        "availability": "Checkout open on xyvenra.com (checked December 25, 2026).",
+        "usage": "Up to 100 static sites, each up to 500 pages and 100 MB, server code (Node.js), scheduled jobs and site logs. Custom domains need verified ownership and working DNS.",
+        "limits": {
+          "pages_per_site": 500,
+          "site_bytes": 100000000
+        }
       }
     ],
     "allIn": {
@@ -84,8 +89,8 @@
       "availability": "Catalog bundle; separate bundle and included-product checkout gates apply."
     },
     "note": "These are repository catalog prices, not a claim that checkout is currently open. Route-specific limits still apply. No purchase starts when the plugin connects.",
-    "checkedOn": "2026-12-12",
-    "source": "https://xyvenra.com/#pricing",
+    "checkedOn": "2026-12-25",
+    "source": "https://xyvenra.com/compare/prices",
     "allInBundle": {
       "priceMonthly": 29,
       "priceYearly": 290,
@@ -96,8 +101,11 @@
         "Mobile Starter",
         "Studio Standard"
       ],
-      "note": "About 39% less than $47.50/month bought separately. Top plans are not included."
-    }
+      "note": "About 39% less than $47.50/month bought separately. Top plans are not included.",
+      "url": "https://xyvenra.com/all-in"
+    },
+    "priceComparisonUrl": "https://xyvenra.com/compare/prices",
+    "overageBilling": false
   },
   "iconPath": "assets/logo.png",
   "keywords": [
@@ -120,7 +128,7 @@
     "src/tools.ts"
   ],
   "reviewNotes": [
-    "Listing metadata for source package 0.1.2. Pricing and plan copy checked against the live xyvenra.com pricing page on December 12, 2026.",
+    "Listing metadata for plugin 0.1.3 (source package stays 0.1.2). Pricing and plan copy checked against the live xyvenra.com pricing pages on December 25, 2026.",
     "Directory approvals are not claimed here; see the status table in the handoff.",
     "Catalog quotas are distinct from plugin capabilities and route caps. Null Free limits do not imply unlimited paid service."
   ],

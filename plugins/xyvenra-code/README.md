@@ -118,8 +118,8 @@ Checkout is open on https://xyvenra.com/#pricing. The price you see is the total
 
 Paid Code plans include a monthly allowance of DeepSeek V4 AI requests with no API key needed. If you use your own AI provider key instead, that provider bills you directly. This plugin reads workspace status and manages stored environment variables only. It does not edit files, run models or open terminals.
 
-Code Plus is $6.50 a month. See https://xyvenra.com/compare for comparisons.
+Code Plus is $6.50 a month ($65 a year) and Code Premium is $18 a month ($180 a year). Every price: https://xyvenra.com/compare/prices. See https://xyvenra.com/compare for comparisons.
 
-**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan. Details: https://xyvenra.com/all-in. Every price side by side: https://xyvenra.com/compare/prices.
 
 The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.
