@@ -15,20 +15,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install mcp-publisher
+      - name: Exchange the GitHub OIDC token for a registry token
         run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
-          ./mcp-publisher --version
-      - name: Log in with GitHub OIDC
-        run: ./mcp-publisher login github-oidc
+          set -euo pipefail
+          OIDC=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fregistry.modelcontextprotocol.io" \
+            | python3 -c "import json,sys;print(json.load(sys.stdin)['value'])")
+          echo "::add-mask::$OIDC"
+          printf '{"oidc_token":"%s"}' "$OIDC" > /tmp/exchange.json
+          code=$(curl -s -o /tmp/registry.json -w '%{http_code}' -X POST \
+            https://registry.modelcontextprotocol.io/v0/auth/github-oidc \
+            -H 'content-type: application/json' --data @/tmp/exchange.json)
+          rm -f /tmp/exchange.json
+          echo "token exchange HTTP $code"
+          if [ "$code" != "200" ]; then
+            python3 -c "import json;d=json.load(open('/tmp/registry.json'));print(d.get('detail') or d.get('title') or 'exchange failed')" || true
+            exit 1
+          fi
+          TOKEN=$(python3 -c "import json;print(json.load(open('/tmp/registry.json'))['registry_token'])")
+          echo "::add-mask::$TOKEN"
+          rm -f /tmp/registry.json
+          echo "TOKEN=$TOKEN" >> "$GITHUB_ENV"
       - name: Edit the five 0.1.3 entries
         run: |
-          TOKEN=$(python3 -c "import json,os;print(json.load(open(os.path.expanduser('~/.mcp_publisher_token')))['token'])")
+          set -uo pipefail
+          fail=0
           for x in cloud data code mobile studio; do
             name="io.github.LAHutchins91%2Fxyvenra-$x"
             code=$(curl -s -o /tmp/out.json -w '%{http_code}' -X PUT "https://registry.modelcontextprotocol.io/v0/servers/$name/versions/0.1.3" \
               -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
               --data @plugins/xyvenra-$x/server.json)
             echo "$x HTTP $code"
-            python3 -c "import json;d=json.load(open('/tmp/out.json'));s=d.get('server',d);print('  ',s.get('name'),s.get('version'),'|',s.get('description'),'|',d.get('detail') or d.get('title') or '')" || cat /tmp/out.json
+            python3 -c "import json;d=json.load(open('/tmp/out.json'));s=d.get('server',d);print('  ',s.get('name'),s.get('version'),'|',s.get('description'),'|',d.get('detail') or d.get('title') or '')" || echo "  (unreadable response)"
+            [ "$code" = "200" ] || fail=1
           done
+          exit $fail
