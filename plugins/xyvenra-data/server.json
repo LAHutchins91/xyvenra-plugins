@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LAHutchins91/xyvenra-data",
   "title": "Xyvenra Data by Ouroboros",
-  "description": "Work with Xyvenra Data projects, tables, records and files. Pro $15/mo, Team $149/mo.",
+  "description": "Data projects, tables, records, files. AI included, no key. Pro $15/mo. 14-day free trial, no card.",
   "repository": {
     "url": "https://github.com/LAHutchins91/xyvenra-plugins",
     "source": "github",
     "subfolder": "plugins/xyvenra-data"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {

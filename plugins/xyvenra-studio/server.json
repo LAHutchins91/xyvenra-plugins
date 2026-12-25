@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LAHutchins91/xyvenra-studio",
   "title": "Xyvenra Studio by Ouroboros",
-  "description": "Create, read, save and export Xyvenra Studio projects. Studio Standard $9/mo.",
+  "description": "Studio projects. AI included, no key. Free 50 pages/10 MB, Pro 500/100 MB. 14-day trial, no card.",
   "repository": {
     "url": "https://github.com/LAHutchins91/xyvenra-plugins",
     "source": "github",
     "subfolder": "plugins/xyvenra-studio"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {

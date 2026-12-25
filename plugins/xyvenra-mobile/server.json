@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LAHutchins91/xyvenra-mobile",
   "title": "Xyvenra Mobile by Ouroboros",
-  "description": "Create, read and export Xyvenra Mobile Expo starter drafts. Starter $5/mo, Production $19/mo.",
+  "description": "Mobile Expo drafts. AI included, no key. Starter $5/mo. Try everything free for 14 days, no card.",
   "repository": {
     "url": "https://github.com/LAHutchins91/xyvenra-plugins",
     "source": "github",
     "subfolder": "plugins/xyvenra-mobile"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {

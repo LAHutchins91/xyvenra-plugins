@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 (2026-12-25)
+
+- MCP Registry 0.1.5 description: AI is included in every plan with no API key, and every signup gets a 14-day free trial with no card. Current prices and plan limits. The npm package @xyvenra/mobile-mcp stays at 0.1.2 and the release files stay at v0.1.2.
+- No tool changes.
+
 ## 0.1.4 (2026-12-25)
 
 - Version aligned with MCP Registry 0.1.4, which shows the current prices. The npm package @xyvenra/mobile-mcp stays at 0.1.2 and the release files stay at v0.1.2.

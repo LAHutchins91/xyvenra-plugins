@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LAHutchins91/xyvenra-cloud",
   "title": "Xyvenra Cloud by Ouroboros",
-  "description": "Deploy Xyvenra Cloud sites. Pro $12/mo. Free 50 pages/10 MB; Pro 500 pages/100 MB.",
+  "description": "Cloud sites. AI included, no key. Free 50 pages/10 MB, Pro 500/100 MB. 14-day free trial, no card.",
   "repository": {
     "url": "https://github.com/LAHutchins91/xyvenra-plugins",
     "source": "github",
     "subfolder": "plugins/xyvenra-cloud"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {
