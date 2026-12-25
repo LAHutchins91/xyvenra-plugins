@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.LAHutchins91/xyvenra-code",
   "title": "Xyvenra Code by Ouroboros",
-  "description": "Xyvenra Code workspace status and env vars. Plus $6.50/mo, Premium $18/mo, All-in $29/mo.",
+  "description": "AI included, no key. Plus $6.50/mo 2,000, Premium $18/mo 5,000, All-in $29/mo. 14-day trial, no card",
   "repository": {
     "url": "https://github.com/LAHutchins91/xyvenra-plugins",
     "source": "github",
     "subfolder": "plugins/xyvenra-code"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {
