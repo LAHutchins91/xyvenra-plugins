@@ -18,7 +18,7 @@ test('bundled Cloud server: create site, deploy, status, env lifecycle, Free cap
   try {
     const created = parse(await client.callTool({ name: 'cloud_create_site', arguments: { name: 'Demo', slug: 'demo' } }));
     const siteId = created.site.id;
-    assert.equal(client.getServerVersion()?.version, '0.1.2');
+    assert.equal(client.getServerVersion()?.version, '0.1.5');
     const plan = parse(await client.callTool({ name: 'cloud_plan', arguments: {} }));
     assert.equal(plan.product, 'cloud');
     assert.equal(plan.usage.deploys_daily.used, null);
