@@ -108,18 +108,18 @@ The hosted Streamable HTTP endpoint is live at `https://xyvenra.com/mcp/code`. A
 
 ## Free vs paid
 
-Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 12, 2026.
+Checkout is open on https://xyvenra.com/#pricing. The price you see is the total you pay; no tax is added on top. Connecting this plugin never starts a purchase. The plugin itself is free and MIT licensed. Prices below were read from the live Xyvenra pricing page on December 24, 2026.
 
 | Plan | Monthly | Yearly | What you get |
 | --- | ---: | ---: | --- |
 | Free | $0 | $0 | 200 AI requests a month with your own provider key (10 a minute); chat, edits and Agent with review before anything is written; local Git status, diff and commit; reviewed draft pull requests through the Xyvenra GitHub App; 20 saved chats. |
-| Plus | $5 | $50 | 14-day trial. Same bring-your-own-key workspace with a bigger allowance, up to 20 files and 80,000 characters per AI request, and a hosted terminal with background jobs. |
-| Premium | $19 | $190 | 14-day trial. Everything in Plus, with up to 50 files and 200,000 characters per AI request and up to 20 saved checkpoints kept in your account. |
+| Plus | $6.50 | $65 | 2,000 included DeepSeek V4 Flash AI requests a month, no API key needed; 14-day trial. Same workspace with a bigger allowance, up to 20 files and 80,000 characters per AI request, and a hosted terminal with background jobs. |
+| Premium | $18 | $180 | 5,000 included DeepSeek V4 Flash AI requests a month, up to 300 on DeepSeek V4 Pro; 14-day trial. Everything in Plus, with up to 50 files and 200,000 characters per AI request and up to 20 saved checkpoints kept in your account. |
 
-Your AI provider bills you directly; Xyvenra includes no model tokens and charges nothing for AI. This plugin reads workspace status and manages stored environment variables only. It does not edit files, run models or open terminals.
+Paid Code plans include a monthly allowance of DeepSeek V4 AI requests with no API key needed. If you use your own AI provider key instead, that provider bills you directly. This plugin reads workspace status and manages stored environment variables only. It does not edit files, run models or open terminals.
 
-Code Plus is $5 a month. See https://xyvenra.com/compare for comparisons.
+Code Plus is $6.50 a month. See https://xyvenra.com/compare for comparisons.
 
-**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 37% less than the $46/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
 
 The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

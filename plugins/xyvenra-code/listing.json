@@ -6,7 +6,7 @@
   "publisher": "Ouroboros Apps LLC",
   "listingStatus": "published_github_release_and_mcp_registry_other_directories_pending",
   "tagline": "Connect your assistant to Code workspace information and secure account settings.",
-  "description": "Xyvenra Code by Ouroboros connects a compatible MCP assistant to your Xyvenra Code account. Check workspace availability, manage stored environment-variable settings, and read next-step guidance without leaving your assistant. The plugin keeps every request scoped to Code and your authenticated account. Secret values stay hidden in tool responses; use the signed-in environment editor when you need to view a stored value.\n\nYour Code source and projects remain in the browser workspace. This package does not inspect local files, edit source, launch terminals, run background agents, or call an AI model. Xyvenra Code itself uses your own provider account or key, and your provider bills you directly. Product subscription prices do not include model tokens.\n\nConnect using your own platform API key stored in your host’s protected settings. Node.js 20 or newer is required. The package supports stdio and optional loopback HTTP. Reads and writes are separate, and failed writes are never retried automatically.\n\nThe code_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
+  "description": "Xyvenra Code by Ouroboros connects a compatible MCP assistant to your Xyvenra Code account. Check workspace availability, manage stored environment-variable settings, and read next-step guidance without leaving your assistant. The plugin keeps every request scoped to Code and your authenticated account. Secret values stay hidden in tool responses; use the signed-in environment editor when you need to view a stored value.\n\nYour Code source and projects remain in the browser workspace. This package does not inspect local files, edit source, launch terminals, run background agents, or call an AI model. Xyvenra Code itself uses your own provider account or key, and your provider bills you directly. Paid Code plans include a monthly allowance of DeepSeek V4 AI requests, no API key needed.\n\nConnect using your own platform API key stored in your host’s protected settings. Node.js 20 or newer is required. The package supports stdio and optional loopback HTTP. Reads and writes are separate, and failed writes are never retried automatically.\n\nThe code_plan tool reads account-specific plan and usage information. Unknown usage remains null rather than being presented as zero; real zeroes remain zero.",
   "tools": [
     {
       "name": "code_workspace_info",
@@ -55,18 +55,18 @@
       {
         "key": "forge-entry",
         "tier": "Plus",
-        "priceMonthly": 5,
-        "priceYearly": 50,
+        "priceMonthly": 6.5,
+        "priceYearly": 65,
         "trialDays": 14,
         "catalogOffered": true,
         "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
-        "usage": "14-day trial. Bring your own provider key; no included model tokens. Up to 20 files and 80,000 characters per AI request; hosted terminal with background jobs."
+        "usage": "14-day trial. Includes 2,000 DeepSeek V4 Flash AI requests a month, no API key needed. You can also bring your own provider key. Up to 20 files and 80,000 characters per AI request; hosted terminal with background jobs."
       },
       {
         "key": "forge-advanced",
         "tier": "Premium",
-        "priceMonthly": 19,
-        "priceYearly": 190,
+        "priceMonthly": 18,
+        "priceYearly": 180,
         "trialDays": 14,
         "catalogOffered": true,
         "availability": "Checkout open on xyvenra.com (checked December 12, 2026).",
@@ -93,7 +93,7 @@
         "Mobile Starter",
         "Studio Standard"
       ],
-      "note": "About 37% less than $46/month bought separately. Top plans are not included."
+      "note": "About 39% less than $47.50/month bought separately. Top plans are not included."
     }
   },
   "iconPath": "assets/logo.png",

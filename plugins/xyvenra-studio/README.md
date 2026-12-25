@@ -124,6 +124,6 @@ This plugin manages saved Studio projects (create, read, save, export). It does 
 
 Studio Standard is $9 a month. Emergent Standard is $20 a month on its pricing page (read December 11, 2026); Emergent's Free plan cannot publish to production, Xyvenra Free can publish to a Cloud site. Details: https://xyvenra.com/compare.
 
-**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 37% less than the $46/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
+**All-in:** $29/month or $290/year for the starter plan of all five products (Code Plus, Cloud Pro, Data Pro, Mobile Starter, Studio Standard), about 39% less than the $47.50/month they cost bought one by one. Top plans (Code Premium, Data Team, Mobile Production, Studio Pro) are not included. Every product keeps its Free plan.
 
 The plan tool reads your actual account plan and usage. It does not claim a workspace, reserve quota, upgrade a plan or start a purchase. A null Free limit on a paid account does not mean unlimited service.

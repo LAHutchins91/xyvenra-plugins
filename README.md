@@ -89,7 +89,7 @@ Create your key at https://xyvenra.com/app/keys (Node.js 20 or newer required). 
 
 ## Pricing
 
-The plugins are free and MIT licensed. Every Xyvenra product has a Free plan, no card needed. Paid plans (read from the live pricing page on December 12, 2026): Cloud Pro $12/month, Data Pro $15 (Team $149), Code Plus $5 (Premium $19), Mobile Starter $5 (Production $19), Studio Standard $9 (Pro $49). All-in is $29/month or $290/year for the five starter plans. Checkout is open at https://xyvenra.com/#pricing, the price shown is the total, and no tax is added on top. Compare against other tools at https://xyvenra.com/compare.
+The plugins are free and MIT licensed. Every Xyvenra product has a Free plan, no card needed. Paid plans (read from the live pricing page on December 12, 2026): Cloud Pro $12/month, Data Pro $15 (Team $149), Code Plus $6.50 (Premium $18), Mobile Starter $5 (Production $19), Studio Standard $9 (Pro $49). All-in is $29/month or $290/year for the five starter plans. Checkout is open at https://xyvenra.com/#pricing, the price shown is the total, and no tax is added on top. Compare against other tools at https://xyvenra.com/compare.
 
 ## Hosted remote (no install)
 
