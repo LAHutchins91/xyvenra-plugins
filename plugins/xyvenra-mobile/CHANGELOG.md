@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 (2026-12-25)
+
+- Version aligned with MCP Registry 0.1.4, which shows the current prices. The npm package @xyvenra/mobile-mcp stays at 0.1.2 and the release files stay at v0.1.2.
+- No tool changes.
+
 ## 0.1.3 (2026-12-25)
 
 - Refreshed prices and limits to the December 25, 2026 relaunch: Code Plus $6.50/$65, Code Premium $18/$180, All-in $29/$290.

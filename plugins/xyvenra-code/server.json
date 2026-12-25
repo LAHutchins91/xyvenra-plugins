@@ -8,7 +8,7 @@
     "source": "github",
     "subfolder": "plugins/xyvenra-code"
   },
-  "version": "0.1.3",
+  "version": "0.1.4",
   "websiteUrl": "https://xyvenra.com",
   "packages": [
     {
