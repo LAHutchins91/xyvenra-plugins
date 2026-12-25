@@ -14,7 +14,7 @@ If any tool says `XYVENRA_API_KEY` is missing or invalid, ask the user to create
 ## Workflow
 
 1. **Find or create the site.** Call `cloud_list_sites`. Reuse an existing site when the name fits. Otherwise call `cloud_create_site` with a `name` and a `slug` (1–48 characters: lowercase letters, numbers, and inner hyphens; reserved words like `www`, `app`, `api`, `docs` and `mcp` are refused).
-2. **Build one HTML file.** Inline all CSS and JS and embed small images as data URIs. Keep the page **at or under 180 KB**. External `https://` assets (fonts, CDNs) are fine.
+2. **Build one HTML file.** Inline all CSS and JS and embed small images as data URIs. Keep the page **at or under 500 KB per request**, within your Cloud plan site limit (50 pages and 10 MB on Free, 500 pages and 100 MB on Cloud Pro or All-in). External `https://` assets (fonts, CDNs) are fine.
 3. **Deploy.** Call `cloud_deploy` with `siteId` plus exactly one of:
    - `htmlPath` for a local file (preferred for larger pages),
    - `html` for an inline document,

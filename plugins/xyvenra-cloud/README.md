@@ -39,7 +39,7 @@ Version 0.1.2 exposes **10 tools**.
 | `cloud_list_sites` | read | Lists your sites with ids, slugs and public URLs. | `GET /api/platform/v1/projects?product=cloud` |
 | `cloud_get_site` | read | Reads one site, including its published HTML (`includeHtml: false` to skip it). | `POST /api/mcp` → `project` (`get`) |
 | `cloud_create_site` | write | Creates a site (`name`, `slug`). Free plan caps are reported and never retried. | `POST /api/platform/v1/projects` |
-| `cloud_deploy` | write, replaces live page | Publishes one self-contained HTML page (≤180 KB) from `html`, a local `htmlPath`, or a saved Studio project. Returns `deploymentId` and URLs. | `POST /api/platform/v1/deploy` |
+| `cloud_deploy` | write, replaces live page | Publishes one self-contained HTML page (up to 500 KB per request; your Cloud plan site limit (50 pages and 10 MB on Free, 500 pages and 100 MB on Cloud Pro or All-in)) from `html`, a local `htmlPath`, or a saved Studio project. Returns `deploymentId` and URLs. | `POST /api/platform/v1/deploy` |
 | `cloud_env_list` | read | Lists site env vars as metadata only. Values are never returned. | `GET /api/platform/v1/env` |
 | `cloud_env_set` | write | Creates an env var (`secret` by default, or `public`). | `POST /api/platform/v1/env` |
 | `cloud_env_update` | write | Replaces an env var value or exposure. | `PATCH /api/platform/v1/env` |
@@ -148,7 +148,7 @@ Checkout is open on https://xyvenra.com/#pricing. The price you see is the total
 | Free | $0 | $0 | 3 static sites with free HTTPS; 100 deploys a day; 4 MB ZIP; 5 saved versions per site; 1 custom domain per site; forms and sitemaps built in; commercial use allowed. Each site holds up to 50 pages and 10 MB. Going over a limit stops the save; there is no overage billing. |
 | Pro | $12 | $120 | Up to 100 static sites, each up to 500 pages and 100 MB, plus server code (Node.js), scheduled jobs and site logs. Custom domains need verified ownership and working DNS. Going over a limit stops the save; there is no overage billing. |
 
-The MCP plugin publishes one self-contained HTML page up to 184,320 bytes (180 KiB). ZIP upload, custom domains, server code, scheduled jobs, logs, history and rollback live in the Xyvenra app; the plan allowances do not add those tools to this plugin.
+The MCP plugin publishes one self-contained HTML page up to 500 KB per request, within your Cloud plan site limit (50 pages and 10 MB on Free, 500 pages and 100 MB on Cloud Pro or All-in). ZIP upload, custom domains, server code, scheduled jobs, logs, history and rollback live in the Xyvenra app; the plan allowances do not add those tools to this plugin.
 
 Cloud Pro is $12 a month. See https://xyvenra.com/compare/prices for every Xyvenra price and https://xyvenra.com/compare for how Xyvenra lines up against other hosts.
 

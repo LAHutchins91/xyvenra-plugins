@@ -13,7 +13,9 @@ import { textResult, toToolResult, type XyvenraClient } from './client.js';
 //   GET/POST/PATCH /api/platform/v1/env          -> cloud_env_list / cloud_env_set / cloud_env_update
 //   POST /api/mcp tools/call env_vars(delete)    -> cloud_env_delete (DELETE /api/platform/v1/env drops its arguments)
 
-export const MAX_HTML_BYTES = 180 * 1024;
+// Per-request input bound. It stays under the 1.1 MB server request body limit;
+// the account's Cloud plan site cap is enforced by the server.
+export const MAX_HTML_BYTES = 500_000;
 const uuid = z.string().uuid();
 const siteId = uuid.describe('UUID of a Cloud site this account owns. Find it with cloud_list_sites.');
 const envName = z.string().regex(/^[A-Za-z_][A-Za-z0-9_]{0,63}$/).describe('Variable name: 1 to 64 letters, numbers, and underscores, starting with a letter or underscore.');
@@ -47,7 +49,7 @@ async function loadHtml(html: string | undefined, htmlPath: string | undefined):
   try {
     const info = await stat(htmlPath);
     if (!info.isFile()) return { error: 'htmlPath must point to a file.' };
-    if (info.size > MAX_HTML_BYTES) return { error: `The file is ${info.size} bytes. Cloud pages must be 180 KB or smaller and self-contained (inline CSS and JS).` };
+    if (info.size > MAX_HTML_BYTES) return { error: `The file is ${info.size} bytes. Cloud pages must be 500 KB or smaller per request and self-contained (inline CSS and JS).` };
     return { html: await readFile(htmlPath, 'utf8') };
   } catch {
     return { error: 'htmlPath could not be read.' };
@@ -104,7 +106,7 @@ export function registerCloudTools(server: McpServer, client: XyvenraClient): vo
 
   server.registerTool('cloud_deploy', {
     title: 'Deploy a Cloud site',
-    description: 'Publishes one self-contained HTML page (180 KB max, inline CSS/JS) to a Cloud site and replaces the live page. Provide exactly one of html, htmlPath (a local file read by this plugin), or studioProjectId (send a saved Studio page). Public env vars are written into the page; secret values are not. Returns deploymentId and the live URLs. Cloud is static: there is no Node/server runtime.',
+    description: 'Publishes one self-contained HTML page (500 KB max per request, inline CSS/JS; Cloud plan site caps still apply) to a Cloud site and replaces the live page. Provide exactly one of html, htmlPath (a local file read by this plugin), or studioProjectId (send a saved Studio page). Public env vars are written into the page; secret values are not. Returns deploymentId and the live URLs. Cloud is static: there is no Node/server runtime.',
     inputSchema: {
       siteId,
       html: z.string().optional().describe('Complete HTML document.'),
@@ -117,7 +119,7 @@ export function registerCloudTools(server: McpServer, client: XyvenraClient): vo
     if (loaded.error) return textResult({ error: loaded.error }, true);
     const sources = [loaded.html !== undefined, studioProjectId !== undefined].filter(Boolean).length;
     if (sources !== 1) return textResult({ error: 'Provide exactly one of html, htmlPath, or studioProjectId.' }, true);
-    if (loaded.html !== undefined && Buffer.byteLength(loaded.html, 'utf8') > MAX_HTML_BYTES) return textResult({ error: 'Cloud pages must be 180 KB or smaller. Inline only what the page needs.' }, true);
+    if (loaded.html !== undefined && Buffer.byteLength(loaded.html, 'utf8') > MAX_HTML_BYTES) return textResult({ error: 'Cloud pages must be 500 KB or smaller per request. Inline only what the page needs.' }, true);
     const body: Record<string, unknown> = { siteId: id };
     if (loaded.html !== undefined) body.html = loaded.html; else body.projectId = studioProjectId;
     return toToolResult(await client.platform('POST', 'deploy', { body }));
